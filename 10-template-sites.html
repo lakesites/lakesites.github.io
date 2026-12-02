@@ -1,0 +1,1184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Lake Sites — 10 Template Demo Sites by Rachel Donovan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet" />
+<style>
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font-family: "Manrope", system-ui, sans-serif; background: #f4f6f9; color: #101828; }
+  h1,h2,h3,.disp { font-family: "Archivo", "Manrope", sans-serif; }
+  a { text-decoration: none; }
+  button { font-family: inherit; cursor: pointer; }
+  .view { display: none; }
+  .view.active { display: block; }
+
+  /* ============ GALLERY (Lake Sites home) ============ */
+  :root {
+    --g-ink: #0c1a2b; --g-bg: #f4f6f9; --g-card: #ffffff; --g-line: #dde3ec;
+    --g-muted: #54657c; --g-navy: #0a2540; --g-teal: #0e7c86; --g-gold: #e8a33d;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --g-ink: #eef3f9; --g-bg: #0a121e; --g-card: #111e30; --g-line: #22354f; --g-muted: #9db0c6; }
+    body { background: #0a121e; }
+  }
+  .g-wrap { max-width: 1180px; margin: 0 auto; padding: 0 20px 90px; }
+  .g-hero { background: var(--g-navy); color: #fff; margin: 0 -20px; padding: 64px 20px 58px; position: relative; overflow: hidden; }
+  .g-hero-inner { max-width: 1180px; margin: 0 auto; position: relative; z-index: 2; }
+  .g-hero::after { content: ""; position: absolute; right: -140px; top: -140px; width: 460px; height: 460px; border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, rgba(232,163,61,.55), rgba(14,124,134,.0) 65%); }
+  .g-hero::before { content: ""; position: absolute; left: -100px; bottom: -220px; width: 420px; height: 420px; border-radius: 50%;
+    background: radial-gradient(circle at 50% 50%, rgba(14,124,134,.5), rgba(14,124,134,0) 65%); }
+  .g-brand { display: flex; align-items: center; gap: 12px; font-family: "Archivo"; font-weight: 800; letter-spacing: .04em; font-size: 15px; text-transform: uppercase; }
+  .g-brand .mark { width: 38px; height: 38px; border-radius: 10px; background: var(--g-gold); display: grid; place-items: center; color: #0a2540; }
+  .g-hero h1 { font-size: clamp(34px, 6vw, 58px); line-height: 1.04; margin: 26px 0 14px; max-width: 760px; font-weight: 900; }
+  .g-hero h1 em { font-style: normal; color: var(--g-gold); }
+  .g-hero p { font-size: clamp(16px, 2.4vw, 19px); line-height: 1.6; color: #c9d8e8; max-width: 640px; margin: 0 0 26px; }
+  .g-stats { display: flex; flex-wrap: wrap; gap: 10px; }
+  .g-stat { border: 1px solid rgba(255,255,255,.28); border-radius: 999px; padding: 8px 16px; font-weight: 700; font-size: 14px; background: rgba(255,255,255,.06); }
+  .g-stat b { color: var(--g-gold); }
+  .g-how { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 34px 0 8px; }
+  .g-how > div { background: var(--g-card); border: 1px solid var(--g-line); border-radius: 14px; padding: 18px 20px; }
+  .g-how .n { font-family: "Archivo"; font-weight: 900; color: var(--g-teal); font-size: 13px; letter-spacing: .12em; }
+  .g-how h3 { margin: 6px 0 6px; font-size: 17px; color: var(--g-ink); }
+  .g-how p { margin: 0; font-size: 14.5px; line-height: 1.55; color: var(--g-muted); }
+  .g-sec-head { margin: 44px 0 6px; display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .g-sec-head h2 { font-size: clamp(24px, 4vw, 32px); margin: 0; color: var(--g-ink); font-weight: 900; }
+  .g-sec-head p { margin: 0; color: var(--g-muted); font-weight: 600; font-size: 15px; }
+  .g-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; margin-top: 22px; }
+  .g-card { background: var(--g-card); border: 1px solid var(--g-line); border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; transition: transform .18s ease, box-shadow .18s ease; }
+  .g-card:hover { transform: translateY(-3px); box-shadow: 0 18px 38px rgba(10,37,64,.14); }
+  .g-preview { height: 148px; position: relative; padding: 18px; color: #fff; display: flex; flex-direction: column; justify-content: flex-end; overflow: hidden; }
+  .g-preview::before { content: ""; position: absolute; inset: 0; background: var(--pv); }
+  .g-preview::after { content: ""; position: absolute; right: -46px; top: -46px; width: 170px; height: 170px; border-radius: 50%; background: rgba(255,255,255,.14); }
+  .g-preview .pv-tag { position: relative; z-index: 2; align-self: flex-start; background: rgba(0,0,0,.32); border: 1px solid rgba(255,255,255,.35); font-size: 11px; font-weight: 800; letter-spacing: .14em; padding: 5px 10px; border-radius: 999px; text-transform: uppercase; margin-bottom: auto; }
+  .g-preview .pv-name { position: relative; z-index: 2; font-family: "Archivo"; font-weight: 900; font-size: 21px; line-height: 1.15; }
+  .g-preview .pv-head { position: relative; z-index: 2; font-size: 13.5px; opacity: .92; margin-top: 3px; font-weight: 600; }
+  .g-card-body { padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
+  .g-card-body .niche { font-size: 12px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--g-teal); }
+  .g-card-body p { margin: 0; font-size: 14.5px; line-height: 1.55; color: var(--g-muted); flex: 1; }
+  .g-card-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+  .btn-view { background: var(--g-navy); color: #fff; font-weight: 800; font-size: 14.5px; padding: 11px 18px; border-radius: 10px; display: inline-flex; align-items: center; gap: 8px; }
+  @media (prefers-color-scheme: dark) { .btn-view { background: var(--g-gold); color: #0a2540; } }
+  .btn-copy { background: transparent; border: 1.5px solid var(--g-line); color: var(--g-ink); font-weight: 700; font-size: 14.5px; padding: 10px 16px; border-radius: 10px; }
+  .btn-copy.copied { border-color: var(--g-teal); color: var(--g-teal); }
+  .g-foot { margin-top: 52px; border-top: 1px solid var(--g-line); padding-top: 22px; color: var(--g-muted); font-size: 14px; line-height: 1.6; }
+  .g-foot b { color: var(--g-ink); }
+
+  /* ============ FIND YOUR DEMO (personalized demos index) ============ */
+  .finder { margin-top: 40px; background: var(--g-card); border: 1px solid var(--g-line); border-radius: 18px; padding: 26px 24px 20px; }
+  .finder h2 { font-size: clamp(23px, 4vw, 30px); margin: 0 0 6px; color: var(--g-ink); font-weight: 900; }
+  .finder .f-sub { margin: 0 0 18px; color: var(--g-muted); font-size: 15px; line-height: 1.6; max-width: 680px; }
+  .finder .f-search-row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .finder input[type="search"] { flex: 1 1 260px; font: inherit; font-size: 16px; padding: 13px 16px; border: 1.5px solid var(--g-line); border-radius: 12px; background: var(--g-bg); color: var(--g-ink); }
+  .finder input[type="search"]:focus { outline: 2px solid var(--g-teal); outline-offset: 1px; border-color: transparent; }
+  .finder .f-count { font-weight: 700; font-size: 14px; color: var(--g-muted); white-space: nowrap; }
+  .f-letter { margin: 22px 0 8px; font-family: "Archivo"; font-weight: 900; font-size: 13px; letter-spacing: .16em; color: var(--g-teal); }
+  .f-list { list-style: none; margin: 0; padding: 0; }
+  .f-list li { border-top: 1px solid var(--g-line); }
+  .f-list li:last-child { border-bottom: 1px solid var(--g-line); }
+  .f-item { display: flex; align-items: center; gap: 12px; padding: 13px 6px; color: var(--g-ink); }
+  .f-item:hover { background: var(--g-bg); }
+  .f-item .f-name { font-weight: 800; font-size: 16px; line-height: 1.25; }
+  .f-item .f-tag { display: block; font-weight: 600; font-size: 13.5px; color: var(--g-muted); margin-top: 2px; }
+  .f-item .f-go { margin-left: auto; flex: none; display: inline-flex; align-items: center; gap: 6px; font-weight: 800; font-size: 13.5px; color: var(--g-teal); white-space: nowrap; }
+  .f-none { display: none; padding: 18px 6px 10px; color: var(--g-muted); font-size: 15px; line-height: 1.6; }
+  .f-none.show { display: block; }
+
+  /* ============ FULL DEMO VIEW (iframe of the business's own file) ============ */
+  .bizview { background: #fff; min-height: 100vh; }
+  .biz-bar { background: #0c1a2b; color: #dbe7f3; font-size: 13.5px; position: sticky; top: 0; z-index: 50; }
+  .biz-bar-in { max-width: 1180px; margin: 0 auto; padding: 10px 16px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .biz-bar a { color: #fff; font-weight: 700; display: inline-flex; gap: 6px; align-items: center; }
+  .biz-bar .biz-name { font-family: "Archivo"; font-weight: 800; color: #fff; font-size: 15px; }
+  .biz-bar .biz-open { margin-left: auto; border: 1px solid rgba(255,255,255,.35); border-radius: 8px; padding: 6px 12px; font-size: 13px; }
+  .biz-frame { display: block; width: 100%; height: calc(100vh - 49px); height: calc(100dvh - 49px); border: 0; background: #fff; }
+
+  /* ============ TEMPLATE SITES ============ */
+  .tpl { --brand:#2563eb; --brand2:#0ea5c6; --deep:#0b2a4a; --soft:#eef4fb; --ink:#12212f; --muted:#5a6b7d; --line:#dbe4ee; --card:#ffffff; --page:#f7fafc; color-scheme: light; background: var(--page); color: var(--ink); min-height: 100vh; padding-bottom: 92px; }
+  .tpl-bar { background: #0c1a2b; color: #dbe7f3; font-size: 13px; }
+  .tpl-bar-in { max-width: 1120px; margin: 0 auto; padding: 9px 20px; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+  .tpl-bar a { color: #fff; font-weight: 700; display: inline-flex; gap: 6px; align-items: center; }
+  .tpl-bar .sample-flag { background: #e8a33d; color: #201304; font-weight: 800; letter-spacing: .1em; font-size: 11px; padding: 4px 10px; border-radius: 999px; text-transform: uppercase; }
+  .tpl-bar .bar-copy { margin-left: auto; background: transparent; border: 1px solid rgba(255,255,255,.35); color: #fff; border-radius: 8px; padding: 5px 12px; font-weight: 700; font-size: 12.5px; }
+  .tpl-bar .bar-copy.copied { border-color: #39d0a5; color: #39d0a5; }
+  .tpl-head { background: var(--card); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 40; }
+  .tpl-head-in { max-width: 1120px; margin: 0 auto; padding: 14px 20px; display: flex; align-items: center; gap: 14px; }
+  .tpl-logo { width: 44px; height: 44px; border-radius: 12px; background: linear-gradient(135deg, var(--brand), var(--brand2)); display: grid; place-items: center; color: #fff; flex: none; }
+  .tpl-biz { font-family: "Archivo"; font-weight: 900; font-size: clamp(17px, 3.4vw, 21px); line-height: 1.1; }
+  .tpl-biz small { display: block; font-family: "Manrope"; font-weight: 700; font-size: 12px; color: var(--brand); letter-spacing: .1em; text-transform: uppercase; margin-top: 2px; }
+  .tpl-nav { margin-left: auto; display: flex; gap: 22px; font-weight: 700; font-size: 14.5px; }
+  .tpl-nav a { color: var(--ink); }
+  .tpl-head .call-chip { margin-left: 8px; background: var(--brand); color: #fff; padding: 10px 16px; border-radius: 10px; font-weight: 800; font-size: 14px; display: inline-flex; gap: 7px; align-items: center; }
+  .tpl-hero { background: linear-gradient(120deg, var(--deep), var(--brand) 130%); color: #fff; position: relative; overflow: hidden; }
+  .tpl-hero::after { content: ""; position: absolute; right: -120px; bottom: -160px; width: 420px; height: 420px; border-radius: 50%; background: radial-gradient(circle, var(--brand2) 0%, transparent 62%); opacity: .5; }
+  .tpl-hero-in { max-width: 1120px; margin: 0 auto; padding: 62px 20px 66px; position: relative; z-index: 2; display: grid; grid-template-columns: 1.25fr .75fr; gap: 34px; align-items: center; }
+  .tpl-hero .kicker { display: inline-flex; align-items: center; gap: 8px; background: rgba(255,255,255,.13); border: 1px solid rgba(255,255,255,.3); padding: 7px 14px; border-radius: 999px; font-size: 13px; font-weight: 800; letter-spacing: .06em; }
+  .tpl-hero h1 { font-size: clamp(32px, 5.6vw, 52px); line-height: 1.05; margin: 20px 0 14px; font-weight: 900; }
+  .tpl-hero p { font-size: clamp(15.5px, 2.2vw, 18px); line-height: 1.62; color: rgba(255,255,255,.88); margin: 0 0 26px; max-width: 560px; }
+  .tpl-cta-row { display: flex; gap: 12px; flex-wrap: wrap; }
+  .cta-call { background: #fff; color: var(--deep); font-weight: 900; font-size: 16px; padding: 15px 24px; border-radius: 12px; display: inline-flex; gap: 9px; align-items: center; box-shadow: 0 10px 26px rgba(0,0,0,.22); }
+  .cta-ghost { border: 1.5px solid rgba(255,255,255,.55); color: #fff; font-weight: 800; font-size: 16px; padding: 14px 22px; border-radius: 12px; }
+  .hero-card { background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.28); border-radius: 18px; padding: 22px; backdrop-filter: blur(4px); }
+  .hero-card h3 { margin: 0 0 14px; font-size: 15px; letter-spacing: .1em; text-transform: uppercase; }
+  .hero-card ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 11px; }
+  .hero-card li { display: flex; gap: 10px; align-items: flex-start; font-weight: 700; font-size: 15px; line-height: 1.4; }
+  .hero-card li svg { flex: none; margin-top: 1px; }
+  .tpl-sec { max-width: 1120px; margin: 0 auto; padding: 58px 20px 6px; }
+  .tpl-sec .sec-tag { color: var(--brand); font-weight: 800; letter-spacing: .14em; font-size: 12.5px; text-transform: uppercase; }
+  .tpl-sec h2 { font-size: clamp(25px, 4.4vw, 36px); margin: 8px 0 10px; font-weight: 900; line-height: 1.15; }
+  .tpl-sec .sec-sub { color: var(--muted); font-size: 16px; line-height: 1.6; max-width: 620px; margin: 0 0 28px; }
+  .svc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .svc { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 22px; }
+  .svc .ic { width: 46px; height: 46px; border-radius: 12px; background: var(--soft); color: var(--brand); display: grid; place-items: center; margin-bottom: 14px; }
+  .svc h3 { margin: 0 0 7px; font-size: 17px; }
+  .svc p { margin: 0; font-size: 14.5px; line-height: 1.58; color: var(--muted); }
+  .svc .price { margin-top: 12px; font-weight: 800; font-size: 13.5px; color: var(--brand); }
+  .trust-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .trust { background: var(--deep); color: #fff; border-radius: 16px; padding: 22px 20px; }
+  .trust .ic { color: var(--brand2); margin-bottom: 12px; }
+  .trust h3 { margin: 0 0 6px; font-size: 16px; }
+  .trust p { margin: 0; font-size: 13.5px; line-height: 1.55; color: rgba(255,255,255,.78); }
+  .rev-note { display: inline-block; background: #fff4d6; border: 1px dashed #d9a62e; color: #7a5b00; font-weight: 700; font-size: 13px; padding: 7px 14px; border-radius: 999px; margin-bottom: 20px; }
+  .rev-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .rev { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 22px; }
+  .rev .stars { color: #e8a33d; display: flex; gap: 2px; margin-bottom: 12px; }
+  .rev p { margin: 0 0 14px; font-size: 15px; line-height: 1.6; }
+  .rev .who { font-weight: 800; font-size: 14px; }
+  .rev .who small { display: block; color: var(--muted); font-weight: 600; margin-top: 1px; }
+  .area-chips { display: flex; flex-wrap: wrap; gap: 9px; }
+  .area-chips span { background: var(--soft); border: 1px solid var(--line); color: var(--ink); font-weight: 700; font-size: 14px; padding: 9px 15px; border-radius: 999px; display: inline-flex; gap: 7px; align-items: center; }
+  .area-chips svg { color: var(--brand); }
+  .tpl-banner { max-width: 1120px; margin: 54px auto 0; padding: 0 20px; }
+  .tpl-banner-in { background: linear-gradient(120deg, var(--brand), var(--brand2)); border-radius: 20px; color: #fff; padding: 34px 30px; display: flex; align-items: center; gap: 22px; flex-wrap: wrap; }
+  .tpl-banner h2 { margin: 0 0 5px; font-size: clamp(21px, 3.6vw, 28px); font-weight: 900; }
+  .tpl-banner p { margin: 0; opacity: .92; font-size: 15.5px; }
+  .tpl-banner .cta-call { margin-left: auto; }
+  .tpl-foot { max-width: 1120px; margin: 0 auto; padding: 40px 20px 10px; color: var(--muted); font-size: 13.5px; line-height: 1.65; }
+  .tpl-foot .credit { border-top: 1px solid var(--line); padding-top: 18px; display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+  .tpl-foot b { color: var(--ink); }
+  .callbar { position: fixed; left: 12px; right: 12px; bottom: calc(10px + env(safe-area-inset-bottom)); z-index: 60; display: none; }
+  .view.active .callbar { display: flex; }
+  .callbar a { flex: 1; background: var(--brand); color: #fff; font-weight: 900; font-size: 16.5px; text-align: center; padding: 16px; border-radius: 14px; display: flex; justify-content: center; align-items: center; gap: 9px; box-shadow: 0 14px 32px rgba(0,0,0,.3); }
+  .callbar .cb-text { background: var(--deep); flex: 0 0 34%; }
+
+  @media (max-width: 900px) {
+    .svc-grid, .rev-grid { grid-template-columns: repeat(2, 1fr); }
+    .trust-grid { grid-template-columns: repeat(2, 1fr); }
+    .tpl-hero-in { grid-template-columns: 1fr; }
+    .hero-card { max-width: 480px; }
+  }
+  @media (max-width: 640px) {
+    .g-grid, .g-how { grid-template-columns: 1fr; }
+    .svc-grid, .rev-grid { grid-template-columns: 1fr; }
+    .tpl-nav { display: none; }
+    .tpl-head .call-chip { margin-left: auto; }
+    .tpl-banner .cta-call { margin-left: 0; width: 100%; justify-content: center; }
+    .callbar .cb-text { display: none; }
+  }
+
+  /* ============ 6 DISTINCT LOOKS — no two competitors share a layout ============ */
+  .tpl .theme-badge{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:5px 11px;border-radius:999px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35)}
+  /* V1 Classic Centered */
+  .variant-v1 .tpl-hero-in{grid-template-columns:1fr;text-align:center;justify-items:center;padding-top:70px}
+  .variant-v1 .tpl-hero p{margin-left:auto;margin-right:auto}
+  .variant-v1 .tpl-cta-row{justify-content:center}
+  .variant-v1 .hero-card{max-width:560px;width:100%;text-align:left}
+  .variant-v1 .cta-call,.variant-v1 .cta-ghost,.variant-v1 .call-chip{border-radius:999px}
+  .variant-v1 .tpl-sec h2,.variant-v1 .tpl-sec .sec-sub{text-align:center;margin-left:auto;margin-right:auto}
+  .variant-v1 .tpl-sec .sec-tag{display:block;text-align:center}
+  /* V2 Editorial Serif */
+  .variant-v2{--page:#fbf9f4;--card:#ffffff;--soft:#f3ede1}
+  .variant-v2 h1,.variant-v2 h2,.variant-v2 .tpl-biz{font-family:"Playfair Display",Georgia,serif;letter-spacing:-.01em}
+  .variant-v2 .tpl-hero{background:var(--card);color:var(--ink);border-bottom:3px double var(--line)}
+  .variant-v2 .tpl-hero::after{display:none}
+  .variant-v2 .tpl-hero p{color:var(--muted)}
+  .variant-v2 .tpl-hero .kicker{background:transparent;border:none;border-bottom:2px solid var(--brand);border-radius:0;padding-left:0;color:var(--brand)}
+  .variant-v2 .cta-call{background:var(--ink);color:#fff;border-radius:3px;box-shadow:none}
+  .variant-v2 .cta-ghost{border-color:var(--ink);color:var(--ink);border-radius:3px}
+  .variant-v2 .hero-card{background:#fff;border:1px solid var(--line);border-radius:4px;backdrop-filter:none;color:var(--ink)}
+  .variant-v2 .svc-grid{display:flex;flex-direction:column;gap:0}
+  .variant-v2 .svc{border:none;border-bottom:1px solid var(--line);border-radius:0;padding:22px 4px;display:grid;grid-template-columns:52px 1fr auto;gap:16px;align-items:start;background:transparent}
+  .variant-v2 .svc .ic{margin:0}
+  .variant-v2 .svc .price{margin:0;text-align:right;white-space:nowrap}
+  .variant-v2 .rev,.variant-v2 .trust{border-radius:4px}
+  .variant-v2 .call-chip,.variant-v2 .callbar a{border-radius:3px}
+  /* V3 Dark Mode */
+  .variant-v3{--page:#0b0b10;--card:#16161f;--ink:#f2f2f7;--muted:#a7aab8;--line:#2a2a38;--soft:#1e1e2b;color-scheme:dark;background:#0b0b10}
+  .variant-v3 .tpl-head{background:#12121a}
+  .variant-v3 .tpl-hero{background:linear-gradient(120deg,#050508,var(--deep) 70%,var(--brand) 160%)}
+  .variant-v3 .svc,.variant-v3 .rev{background:var(--card);border-color:var(--line)}
+  .variant-v3 .svc h3,.variant-v3 .rev p{color:var(--ink)}
+  .variant-v3 .tpl-banner-in{box-shadow:0 0 0 1px rgba(255,255,255,.12),0 18px 44px rgba(0,0,0,.6)}
+  .variant-v3 .tpl-logo{box-shadow:0 0 18px var(--brand)}
+  .variant-v3 .callbar a{box-shadow:0 0 22px var(--brand)}
+  /* V4 Clean Minimal */
+  .variant-v4{--page:#ffffff;--card:#ffffff;--soft:#f4f4f5;--line:#e7e7ea}
+  .variant-v4 .tpl-hero{background:#fff;color:var(--ink)}
+  .variant-v4 .tpl-hero::after{display:none}
+  .variant-v4 .tpl-hero-in{padding:84px 20px 84px}
+  .variant-v4 .tpl-hero p{color:var(--muted)}
+  .variant-v4 .tpl-hero .kicker{background:var(--soft);border-color:var(--line);color:var(--ink)}
+  .variant-v4 .cta-call{background:#111;color:#fff;border-radius:999px;box-shadow:none}
+  .variant-v4 .cta-ghost{border-color:#111;color:#111;border-radius:999px}
+  .variant-v4 .hero-card{background:#fafafa;border-color:var(--line);color:var(--ink);backdrop-filter:none;border-radius:20px}
+  .variant-v4 .svc,.variant-v4 .rev{border-radius:20px;border-color:var(--line);box-shadow:0 8px 28px rgba(0,0,0,.06)}
+  .variant-v4 .tpl-head .call-chip{background:#111}
+  .variant-v4 .callbar a{background:#111}
+  .variant-v4 .tpl-banner-in{background:#111;border-radius:20px}
+  /* V5 Bold Poster */
+  .variant-v5 .tpl-hero{clip-path:polygon(0 0,100% 0,100% calc(100% - 28px),0 100%)}
+  .variant-v5 .tpl-hero h1{text-transform:uppercase;font-size:clamp(38px,7vw,68px);letter-spacing:-.02em;line-height:.95}
+  .variant-v5 .tpl-biz{text-transform:uppercase;letter-spacing:.02em}
+  .variant-v5 .cta-call,.variant-v5 .cta-ghost,.variant-v5 .call-chip,.variant-v5 .callbar a{border-radius:0}
+  .variant-v5 .cta-call{box-shadow:6px 6px 0 #000}
+  .variant-v5 .svc,.variant-v5 .rev{border:2px solid var(--ink);border-radius:0;box-shadow:6px 6px 0 var(--deep)}
+  .variant-v5 .trust{border-radius:0;box-shadow:5px 5px 0 rgba(0,0,0,.35)}
+  .variant-v5 .svc .ic,.variant-v5 .tpl-logo{border-radius:0}
+  .variant-v5 .tpl-sec h2{text-transform:uppercase}
+  /* V6 Warm Rounded */
+  .variant-v6{--page:#fdf6ea;--card:#fffdf8;--soft:#fdeeda;--line:#ecdcc2}
+  .variant-v6 .tpl-hero{border-radius:0 0 36px 36px}
+  .variant-v6 .tpl-sec h2,.variant-v6 .tpl-hero h1{font-family:"Playfair Display",Georgia,serif}
+  .variant-v6 .svc,.variant-v6 .rev{border-radius:28px;padding:26px;box-shadow:0 14px 32px rgba(120,72,20,.12);border-color:var(--line)}
+  .variant-v6 .trust{border-radius:28px}
+  .variant-v6 .hero-card{border-radius:28px}
+  .variant-v6 .tpl-banner-in{border-radius:28px}
+  .variant-v6 .cta-call,.variant-v6 .cta-ghost{border-radius:999px}
+  .variant-v6 .svc .ic{border-radius:999px}
+  /* Gallery hints */
+  .g-card--v2 .pv-name{font-family:"Playfair Display",Georgia,serif}
+  .g-card--v3 .g-preview{outline:2px solid rgba(255,255,255,.25);outline-offset:-8px}
+  .g-card--v4 .g-preview{--pv:linear-gradient(125deg,#ffffff,#ececec)!important;color:#111}
+  .g-card--v4 .g-preview .pv-tag{background:#111;color:#fff;border-color:#111}
+  .g-card--v5 .pv-name{text-transform:uppercase;letter-spacing:.01em}
+  .g-card--v5 .g-preview{clip-path:polygon(0 0,100% 0,100% calc(100% - 14px),0 100%)}
+  .g-card--v6 .g-preview{border-radius:0 0 22px 22px}
+  .g-card--v6 .pv-name{font-family:"Playfair Display",Georgia,serif}
+  .g-card .look-tag{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--g-muted)}
+
+
+  @media (max-width:640px){
+    .variant-v2 .svc{grid-template-columns:44px 1fr}
+    .variant-v2 .svc .price{grid-column:2;text-align:left}
+    .variant-v1 .tpl-hero-in{grid-template-columns:1fr}
+    .variant-v4 .tpl-hero-in{padding:56px 20px}
+  }
+
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .g-card { transition: none; } }
+</style>
+</head>
+<body>
+
+<!-- ================= GALLERY HOME ================= -->
+<main class="view" id="view-home">
+  <div class="g-wrap">
+    <header class="g-hero">
+      <div class="g-hero-inner">
+        <div class="g-brand"><span class="mark" id="g-mark"></span> Lake Sites &middot; by Rachel Donovan</div>
+        <h1>10 demo websites, ready to <em>drop into any text or email.</em></h1>
+        <p>These are the Lake Sites sample sites. Each one is a full, working one-page website for a trade or local service around Lake of the Ozarks — and no two look alike. Six distinct designs (centered, editorial, dark, minimal, bold poster, and warm rounded) rotate across every template and demo, with direct competitors deliberately given different looks, so a business owner sees a site that feels made for them, not a copy of their neighbor's. The links never expire, so the same link works in every pitch you send.</p>
+        <div class="g-stats">
+          <span class="g-stat"><b>10</b> niches covered</span>
+          <span class="g-stat"><b>9</b> Lake-area towns on every site</span>
+          <span class="g-stat">Tap-to-call on <b>every page</b></span>
+          <span class="g-stat">Made for <b>phones first</b></span>
+        </div>
+      </div>
+    </header>
+
+    <div class="g-how">
+      <div><div class="n">STEP 1</div><h3>Pick the trade</h3><p>Find a business on Google Maps with no website, then pick the matching template below — plumber, cleaner, detailer, and seven more.</p></div>
+      <div><div class="n">STEP 2</div><h3>Open the demo</h3><p>Tap any template to open its full live demo — the same page the owner will see when you send them to it.</p></div>
+      <div><div class="n">STEP 3</div><h3>Send it like Rachel</h3><p>Text or email the owner the link so they see “their” site live on their own phone — with their trade, their towns, and a big call button.</p></div>
+    </div>
+
+    <section class="finder" id="finder">
+      <h2>Find your business&rsquo;s demo</h2>
+      <p class="f-sub">Rachel built a free personalized demo website for every business below — your real name, your town, your number. Type your business name to jump straight to yours, or scroll the A&ndash;Z list and tap your name to open your full demo.</p>
+      <div class="f-search-row">
+        <input type="search" id="f-search" placeholder="Type your business name&hellip;" autocomplete="off" aria-label="Search businesses by name" />
+        <span class="f-count" id="f-count"></span>
+      </div>
+      <div id="f-results"></div>
+      <p class="f-none" id="f-none">No business matches that name. Check the spelling, or scroll the full list — every demo Rachel built is on this page.</p>
+    </section>
+
+    <div class="g-sec-head"><h2>The 10 templates</h2><p>Sample business names — every demo is clearly labeled a template.</p></div>
+    <div class="g-grid" id="g-grid"></div>
+
+    <div class="g-sec-head"><h2>Made for real Lake businesses</h2><p>Free personalized demo previews — built for these 9 Lake businesses with no website.</p></div>
+    <p style="color:var(--g-muted);font-size:15px;line-height:1.6;max-width:720px;margin:0;">Each site below was made for a real local business — their real name, town and phone number, in the Lake Sites style. Tap any one to see exactly what Rachel will link them to in her email.</p>
+    <div class="g-grid" id="g-grid-real"></div>
+
+    <footer class="g-foot">
+      <b>Lake Sites</b> — demo website library by <b>Rachel Donovan</b>, serving Osage Beach, Camdenton, Lake Ozark, Eldon, Versailles, Laurie, Sunrise Beach, Linn Creek and Gravois Mills. Every business name, phone number, review and price on the demo pages is a fictional sample shown so owners can picture their own site.
+    </footer>
+  </div>
+</main>
+
+<!-- Full personalized demo view: renders the business's own demo file -->
+<main class="view bizview" id="view-biz">
+  <div class="biz-bar"><div class="biz-bar-in">
+    <a href="#/" id="biz-back"></a>
+    <span class="biz-name" id="biz-bar-name"></span>
+    <span>Free demo preview by Lake Sites</span>
+    <a class="biz-open" id="biz-open" href="#" target="_blank" rel="noopener">Open full page</a>
+  </div></div>
+  <iframe class="biz-frame" id="biz-frame" title="Personalized demo website" src="about:blank"></iframe>
+</main>
+
+<!-- Template views are rendered here -->
+<div id="tpl-root"></div>
+
+<script>
+/* ---------- inline SVG icons (no external assets, nothing to expire) ---------- */
+function ic(path, size) {
+  return '<svg width="' + (size||22) + '" height="' + (size||22) + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + path + '</svg>';
+}
+var P = {
+  phone: '<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>',
+  check: '<path d="M20 6 9 17l-5-5"/>',
+  shield: '<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/>',
+  clock: '<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>',
+  star: '<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" fill="currentColor" stroke="none"/>',
+  pin: '<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>',
+  wrench: '<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>',
+  drop: '<path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/>',
+  flame: '<path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>',
+  snow: '<path d="M12 2v20M4 6l16 12M20 6 4 18M12 6l-2-2m2 2 2-2m-2 14-2 2m2-2 2 2"/>',
+  bolt: '<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>',
+  sparkle: '<path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/>',
+  leaf: '<path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>',
+  car: '<path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/>',
+  hammer: '<path d="m15 12-8.373 8.373a1 1 0 1 1-3-3L12 9"/><path d="m18 15 4-4"/><path d="m21.5 11.5-1.914-1.914A2 2 0 0 1 19 8.172V7l-2.26-2.26a6 6 0 0 0-4.202-1.756L9 2.96l.92.82A6.18 6.18 0 0 1 12 8.4V10l2 2h1.172a2 2 0 0 1 1.414.586L18.5 14.5"/>',
+  roof: '<path d="m17 11 5 5H2l5-5"/><path d="M12 3l5 8H7l5-8z" opacity="0"/><path d="M3 21h18"/><path d="M7 16v5h10v-5"/>',
+  home: '<path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>',
+  scissors: '<circle cx="6" cy="6" r="3"/><path d="M8.12 8.12 12 12"/><path d="M20 4 8.12 15.88"/><circle cx="6" cy="18" r="3"/><path d="M14.8 14.8 20 20"/>',
+  utensils: '<path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/>',
+  heart: '<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>',
+  wallet: '<path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/>',
+  users: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
+  gauge: '<path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/>',
+  brush: '<path d="m14.622 17.897-10.68-2.913"/><path d="M18.376 2.622a1 1 0 1 1 3.002 3.002L17.36 9.643a.5.5 0 0 0 0 .707l.944.944a2.41 2.41 0 0 1 0 3.408l-.944.944a.5.5 0 0 1-.707 0L8.354 7.348a.5.5 0 0 1 0-.707l.944-.944a2.41 2.41 0 0 1 3.408 0l.944.944a.5.5 0 0 0 .707 0z"/><path d="M9 8c-1.804 2.71-3.97 3.46-6.583 3.948a.507.507 0 0 0-.302.819l7.32 8.883a1 1 0 0 0 1.185.204C12.735 20.405 16 16.792 16 15"/>',
+  thermometer: '<path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0Z"/>',
+  key: '<path d="M2 18v3c0 .6.4 1 1 1h4v-3h3v-3h2l1.4-1.4a6.5 6.5 0 1 0-4-4Z"/><circle cx="16.5" cy="7.5" r=".5"/>',
+  calendar: '<path d="M8 2v4"/><path d="M16 2v4"/><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M3 10h18"/>',
+  waves: '<path d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/>',
+  arrow: '<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',
+  copy: '<rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>',
+  back: '<path d="m12 19-7-7 7-7"/><path d="M19 12H5"/>'
+};
+document.getElementById('g-mark').innerHTML = ic(P.waves, 21);
+
+var THEMES={"plumber":"v1","hvac":"v3","electrician":"v5","cleaning":"v4","landscaping":"v2","detailing":"v6","contractor":"v3","roofer":"v1","salon":"v6","restaurant":"v2","purely-clean-loz":"v4","lakers-lawn-care":"v5","ashleys-cleaning":"v2","small-roofing":"v3","quality-plumbing":"v1","la-costenita":"v6","tavern-trattoria":"v2","kon-tiki-resort":"v5","lewis-marina":"v4"};
+var THEME_NAMES={v1:"Classic Centered",v2:"Editorial Serif",v3:"Dark Mode",v4:"Clean Minimal",v5:"Bold Poster",v6:"Warm Rounded"};
+function themeOf(s){return THEMES[s]||"v1";}
+var TOWNS = ["Osage Beach","Camdenton","Lake Ozark","Eldon","Versailles","Laurie","Sunrise Beach","Linn Creek","Gravois Mills"];
+
+/* ---------- the 10 templates ---------- */
+var TPLS = [
+{ slug:"plumber", niche:"Plumber", biz:"LakeFlow Plumbing Co.", tag:"Plumbing · Osage Beach, MO",
+  pal:{brand:"#0284c7",brand2:"#06b6d4",deep:"#082f49",soft:"#e0f2fe"},
+  icon:"wrench", phone:"(573) 555-0101", tel:"+15735550101",
+  hero:"A burst pipe doesn’t wait. Neither do we.",
+  sub:"Fast, licensed plumbers for homes, rentals and lake houses — most calls answered live, most jobs done the same day.",
+  card:["Live answer, 24/7 — no phone tree","Upfront flat price before we start","Licensed, insured & background-checked"],
+  blurb:"Emergency-first plumber demo: big call button, flat-rate promise, and lake-house services front and center.",
+  services:[
+    ["drop","Emergency Repairs","Burst pipes, flooding shut-offs and sewer backups handled fast, day or night.","From $89 service call"],
+    ["flame","Water Heaters","Repair and replacement for tank and tankless units, sized right for your home.","Installs from $1,450"],
+    ["wrench","Drain Cleaning","Stubborn clogs and slow drains cleared with camera inspection so it stays fixed.","From $129"],
+    ["waves","Lake House Plumbing","Winterizing, dock water lines, sump pumps and seasonal open/close service.","Seasonal plans available"],
+    ["shield","Leak Detection","Find hidden leaks before they turn into mold, rot and a four-figure repair bill.","Free with any repair"],
+    ["home","Remodel Plumbing","Rough-in and finish plumbing for kitchens, baths and whole-home remodels.","Free in-home estimate"]],
+  trust:[["clock","There Today","Call before noon and we aim to be at your door the same day."],["wallet","Flat-Rate Pricing","You approve the exact price before any wrench turns. No hourly surprises."],["shield","Licensed & Insured","Fully licensed Missouri plumbers, insured on every job, big or small."],["heart","Lake Local","Family-run at the Lake. We treat your home like it’s our own dock-side place."]],
+  reviews:[["★★★★★","Pipe burst at 9pm and they were here by 10. Fixed, dry, and fairly priced.","Mark T.","Osage Beach"],["★★★★★","Quoted me flat over the phone and charged exactly that. Unheard of.","Dana W.","Camdenton"],["★★★★★","They winterize our lake house every fall. One less thing to worry about.","The Hendersons","Sunrise Beach"]] },
+
+{ slug:"hvac", niche:"HVAC · Heating & Cooling", biz:"Ozark Air Heating & Cooling", tag:"Heating & Cooling · Lake of the Ozarks",
+  pal:{brand:"#dc2626",brand2:"#0284c7",deep:"#111827",soft:"#e8eef7"},
+  icon:"thermometer", phone:"(573) 555-0102", tel:"+15735550102",
+  hero:"Too hot? Too cold? Fixed today.",
+  sub:"AC and furnace repair, replacement and tune-ups from local techs who show up on time — with the price in writing before work begins.",
+  card:["Same-day repair on most systems","Written price before we start","All major brands serviced"],
+  blurb:"Heating and cooling demo built around the two things customers want: same-day help and a written price.",
+  services:[
+    ["snow","AC Repair & Install","Fast diagnosis and repair for all brands, plus high-efficiency replacements.","Repairs from $119"],
+    ["flame","Furnace & Heat Pumps","Heating repair, safety checks and installs that keep the whole house even.","From $119"],
+    ["gauge","Seasonal Tune-Ups","21-point spring and fall checkups that cut breakdowns and energy bills.","$79 per visit"],
+    ["waves","Duct Cleaning","Cleaner ducts, better airflow, less dust — especially after remodels.","Free quote"],
+    ["thermometer","Smart Thermostats","Wi-Fi thermostats installed and set up so you control it from your phone.","From $249 installed"],
+    ["home","Lake House Care Plans","We check your system before you arrive and after you leave for the season.","Plans from $19/mo"]],
+  trust:[["clock","Same-Day Service","Most repairs finished the day you call. No sleeping in a hot house."],["shield","Licensed & Insured","Certified techs, insured work, and a 2-year labor warranty."],["wallet","Price In Writing","Flat written quote up front. The price we say is the price you pay."],["star","4.9-Star Local Team","Hundreds of five-star jobs across the Lake area, season after season."]],
+  reviews:[["★★★★★","AC died on the hottest weekend of July. They had us cool again by dinner.","Priya S.","Lake Ozark"],["★★★★★","Honest techs. Fixed a $90 part instead of pushing a new unit.","Ron K.","Eldon"],["★★★★★","Their care plan checks our lake house before every holiday weekend. Perfect.","Julie M.","Laurie"]] },
+
+{ slug:"electrician", niche:"Electrician", biz:"BrightWire Electric", tag:"Electricians · Lake of the Ozarks",
+  pal:{brand:"#b45309",brand2:"#f59e0b",deep:"#1c1410",soft:"#fdf3e0"},
+  icon:"bolt", phone:"(573) 555-0103", tel:"+15735550103",
+  hero:"Power problems? We show up fast and wire it right.",
+  sub:"Licensed electricians for panels, lighting, dock power and everything sparking, flickering or dead — done safely and up to code.",
+  card:["Licensed master electricians","Upfront pricing, no surprises","Emergency calls answered live"],
+  blurb:"Electrician demo with dock and shoreline power — a service Lake customers search for and competitors forget.",
+  services:[
+    ["bolt","Panel Upgrades","100-to-200 amp upgrades and breaker replacement for older Lake homes.","Free safety check included"],
+    ["waves","Dock & Shoreline Power","Dock wiring, lifts, lighting and GFCI protection done to code and inspected.","Free dock safety audit"],
+    ["sparkle","Lighting & Ceiling Fans","Recessed lighting, outdoor lighting and fan installs, indoors and out.","From $149 per fixture"],
+    ["shield","Troubleshooting","Flickering lights, dead outlets and tripping breakers found and fixed fast.","From $99 visit"],
+    ["home","Whole-Home Generators","Standby generator install and service so outages never spoil a lake weekend.","Free in-home quote"],
+    ["key","EV & Hot Tub Wiring","Dedicated circuits for chargers, hot tubs, saunas and workshops.","Same-week scheduling"]],
+  trust:[["shield","Licensed & Insured","Master electricians, permitted and insured on every single job."],["clock","Fast Response","Emergency? We answer live and roll as quickly as safely possible."],["wallet","Upfront Flat Pricing","You see the full price before we touch a wire. No hourly meter running."],["check","Code-Correct, Guaranteed","Every job to current code and backed by our workmanship guarantee."]],
+  reviews:[["★★★★★","They rewired our dock and lift before Memorial Day. Passed inspection first try.","Greg H.","Gravois Mills"],["★★★★★","Panel upgrade done in one day, everything labeled, spotless after.","Sharon D.","Versailles"],["★★★★★","Called about flickering lights at 7am, fixed by lunch. True pros.","Alex R.","Osage Beach"]] },
+
+{ slug:"cleaning", niche:"Cleaning Service", biz:"Shoreline Shine Cleaning", tag:"Home Cleaning · Lake of the Ozarks",
+  pal:{brand:"#0d9488",brand2:"#2dd4bf",deep:"#083f3a",soft:"#e0f5f1"},
+  icon:"sparkle", phone:"(573) 555-0104", tel:"+15735550104",
+  hero:"Come home to clean — without lifting a finger.",
+  sub:"Reliable house cleaning for full-time homes, lake houses and vacation rentals. Book in one call, walk into spotless.",
+  card:["Background-checked cleaners","All supplies included","Flexible weekly to one-time cleans"],
+  blurb:"Cleaning demo aimed at second-home and vacation-rental owners — the highest-value cleaning customers at the Lake.",
+  services:[
+    ["home","Recurring Home Cleaning","Weekly, bi-weekly or monthly cleans with the same trusted team each visit.","From $129 per visit"],
+    ["sparkle","Deep Cleaning","Top-to-bottom reset: baseboards, appliances, grout, vents and more.","From $249"],
+    ["key","Move-In / Move-Out","Empty-home cleans that get deposits back and new homes move-in ready.","Flat quotes by sq. ft."],
+    ["waves","Lake House Turnovers","Rental turnovers between guests: linens, restock, photos sent when done.","Per-turn pricing"],
+    ["brush","Post-Construction","Dust, residue and polish after remodels so the finished work actually shines.","Free walkthrough quote"],
+    ["calendar","One-Time & Event Cleans","Before the party, after the party, or just because it’s overdue.","Same-week openings"]],
+  trust:[["shield","Checked & Insured","Every cleaner background-checked, bonded and insured for your peace of mind."],["heart","Same Team, Every Time","You’ll know your cleaners by name — no random crews at your door."],["check","200% Happiness Promise","Not thrilled? We re-clean free, and refund if we still miss the mark."],["clock","Easy Rescheduling","Life happens. Move a visit with one text, no fees, no guilt trips."]],
+  reviews:[["★★★★★","Our rental guests keep mentioning how spotless the house is. Bookings up, stress gone.","Melissa B.","Osage Beach"],["★★★★★","Same two cleaners every visit and my kitchen has never looked this good.","Carol F.","Camdenton"],["★★★★★","They send photos after every lake house turnover. I never have to drive down to check.","Steve L.","Eldon"]] },
+
+{ slug:"landscaping", niche:"Landscaping & Lawn Care", biz:"GreenCove Landscaping", tag:"Landscaping & Lawn Care · Lake Area",
+  pal:{brand:"#15803d",brand2:"#84cc16",deep:"#12291a",soft:"#e6f4e4"},
+  icon:"leaf", phone:"(573) 555-0105", tel:"+15735550105",
+  hero:"The best-looking yard on the lake — without the weekend work.",
+  sub:"Mowing, landscaping and seasonal cleanups for homes and lake properties. One crew, one call, a yard you’re proud to pull up to.",
+  card:["Free quotes within 48 hours","One crew for mow, beds & trees","Lake-property specialists"],
+  blurb:"Landscaping demo leading with lake-property care — mowing, beds, rock work and steep-slope know-how.",
+  services:[
+    ["leaf","Weekly Lawn Care","Mowing, edging, blowing and trimming on a reliable weekly route.","From $55 per visit"],
+    ["sparkle","Landscaping & Beds","New beds, mulch, rock and plantings designed for Lake soil and slopes.","Free design consult"],
+    ["home","Retaining Walls & Patios","Walls, walkways and patios built to handle Lake hillsides and heavy rain.","Free on-site quote"],
+    ["waves","Shoreline & Slope Care","Erosion control, rip-rap cleanup and slope mowing done safely.","Seasonal plans"],
+    ["brush","Spring & Fall Cleanups","Leaves, sticks, bed refresh and haul-away so the season starts clean.","From $199"],
+    ["snow","Snow & Ice Service","Driveway clearing and ice treatment for full-time residents all winter.","Seasonal contracts"]],
+  trust:[["clock","Reliable Routes","Same day, same crew, every week. You’ll never wonder if we’re coming."],["shield","Insured Crew","Fully insured for property work, walls and tree-adjacent jobs."],["wallet","One Simple Bill","Mowing, beds and cleanups on one plan — no surprise add-ons."],["heart","Lake Property Pros","We maintain second homes and send photo updates after every visit."]],
+  reviews:[["★★★★★","They mow our lake place weekly and text photos. It always looks like a magazine.","Tom & Rita","Sunrise Beach"],["★★★★★","Built our retaining wall and fixed a drainage mess two others gave up on.","Kevin P.","Linn Creek"],["★★★★★","First spring cleanup in years I didn’t spend three weekends on. Worth every penny.","Angela S.","Versailles"]] },
+
+{ slug:"detailing", niche:"Auto & Marine Detailing", biz:"GlossWorks Detailing", tag:"Auto & Marine Detailing · Eldon / Lake Area",
+  pal:{brand:"#2563eb",brand2:"#38bdf8",deep:"#0a1120",soft:"#e3ecfd"},
+  icon:"car", phone:"(573) 555-0106", tel:"+15735550106",
+  hero:"Your boat and car, detailed to a showroom shine.",
+  sub:"Full detailing for cars, trucks, boats and pontoons — at our shop or right at your dock and driveway. Book in one call.",
+  card:["Cars, trucks, boats & pontoons","Mobile service to your dock","Ceramic coating available"],
+  blurb:"Auto and marine detailing demo — one of the best Lake fits, because boat owners can’t book most detailers online at all.",
+  services:[
+    ["car","Full Auto Detail","Inside-out detail: paint decon, machine polish, interior steam and shampoo.","From $199"],
+    ["waves","Boat & Pontoon Detail","Oxidation removal, vinyl treatment, compartments and trailer rinse-down.","From $14 per foot"],
+    ["shield","Ceramic Coating","2–5 year ceramic protection for paint and gelcoat. Water sheets right off.","Free paint assessment"],
+    ["sparkle","Interior Restoration","Pet hair, stains, odors and lake-season grime removed properly.","From $129"],
+    ["clock","Express Wash Plans","Monthly maintenance washes for daily drivers and weekend boats.","From $59/mo"],
+    ["key","Pre-Sale Detail","Selling it? A full detail that photographs beautifully and sells faster.","Flat package pricing"]],
+  trust:[["waves","We Come To The Dock","Mobile unit services boats right at your slip or lift — no trailering."],["shield","Insured & Careful","Insured on cars and boats, with paint-safe products and methods."],["star","Show-Level Results","Multi-step paint correction, not a quick wax-over. It shows."],["wallet","Quoted Before We Start","Photos in, fixed price out. The quote is the price, every time."]],
+  reviews:[["★★★★★","Our 10-year-old pontoon looks brand new. Neighbors asked who did it.","Dave C.","Eldon"],["★★★★★","They detailed my truck at my office while I worked. Flawless inside and out.","Brittany N.","Osage Beach"],["★★★★★","Ceramic on the boat means hosing it off is now a 10-minute job.","Mike R.","Lake Ozark"]] },
+
+{ slug:"contractor", niche:"Contractor & Remodeling", biz:"StoneBridge Remodeling", tag:"Contractor & Remodeling · Lake of the Ozarks",
+  pal:{brand:"#c2410c",brand2:"#ea580c",deep:"#221109",soft:"#fdeee3"},
+  icon:"hammer", phone:"(573) 555-0107", tel:"+15735550107",
+  hero:"Remodels done right — on time, on budget, built to last.",
+  sub:"Kitchens, bathrooms, decks and whole-home remodels from one accountable local crew. Written scope, written price, no disappearing contractors.",
+  card:["Written scope & fixed quote","One crew, start to finish","Licensed & insured"],
+  blurb:"Contractor demo that sells trust: written scope, fixed quote and one crew — the exact fears homeowners have.",
+  services:[
+    ["home","Kitchen Remodels","Cabinets, counters, layout changes and finishes — designed around how you cook.","Free design consult"],
+    ["drop","Bathroom Remodels","Showers, tile, vanities and full gut jobs, waterproofed the right way.","Quotes in 5 days"],
+    ["waves","Decks & Outdoor Living","Composite decks, screened porches and lake-view outdoor kitchens.","Free on-site estimate"],
+    ["hammer","Whole-Home Renovations","Additions, basements and full-home updates with one point of contact.","Phased plans available"],
+    ["shield","Repairs & Punch Lists","Rot, water damage and the small jobs other contractors won’t return calls for.","From $249"],
+    ["key","Rental & Flip Rehabs","Fast, durable rehabs for Lake rentals and investment properties.","Investor pricing"]],
+  trust:[["wallet","Fixed Written Quote","Detailed scope and price in writing before demo day. Change orders signed, never assumed."],["users","One Crew, One Contact","No parade of strangers. You’ll know your crew and reach your lead by phone."],["shield","Licensed & Insured","Permits pulled, work inspected, everything documented for resale."],["clock","Schedule You Can See","A real timeline up front, with weekly photo updates while we build."]],
+  reviews:[["★★★★★","Kitchen finished two days early and exactly on the written quote. Unheard of around here.","Linda G.","Camdenton"],["★★★★★","They rebuilt our deck after storm damage and handled the insurance photos for us.","Paul W.","Osage Beach"],["★★★★★","Weekly updates with pictures while we were in St. Louis. The lake house was in great hands.","The Morris Family","Laurie"]] },
+
+{ slug:"roofer", niche:"Roofer", biz:"Summit Ridge Roofing", tag:"Roofing · Lake of the Ozarks",
+  pal:{brand:"#b91c1c",brand2:"#475569",deep:"#181114",soft:"#f3e8e8"},
+  icon:"roof", phone:"(573) 555-0108", tel:"+15735550108",
+  hero:"A roof over your lake home you never have to think about.",
+  sub:"Free inspections, honest repairs and full replacements with photos at every step — so you see exactly what you’re paying for.",
+  card:["Free roof inspections","Photo report on every job","Storm damage specialists"],
+  blurb:"Roofer demo built on proof: free inspection, photo reports and storm-damage help for Lake homes.",
+  services:[
+    ["shield","Free Roof Inspections","Full photo inspection with an honest report — repair, monitor, or replace.","Always free"],
+    ["home","Roof Replacement","Shingle and metal roofs torn off and replaced, most homes in 1–2 days.","Free written quote"],
+    ["wrench","Roof Repairs","Leaks, missing shingles, flashing and vent repairs that actually stop the drip.","From $299"],
+    ["flame","Storm Damage Help","We document damage and meet your adjuster, so your claim is handled right.","Free assessment"],
+    ["waves","Gutters & Guards","Seamless gutters and guards that keep Lake leaves and water where they belong.","Bundle & save"],
+    ["snow","Metal Roofing","Standing-seam metal built for decades of Lake weather, installed by our own crew.","Free consultation"]],
+  trust:[["shield","Photo Proof, Every Step","Drone and on-roof photos before, during and after. No taking our word for it."],["wallet","Written, Line-Item Quotes","Every cost spelled out. No pressure, no today-only games."],["clock","Fast Storm Response","After a storm, inspections are prioritized — within 48 hours for active leaks."],["star","Workmanship Warranty","Our installs carry a written workmanship warranty on top of the manufacturer’s."]],
+  reviews:[["★★★★★","They showed me photos of damage I couldn’t see and fixed only what needed fixing.","Nancy H.","Gravois Mills"],["★★★★★","New roof in a day and a half, yard cleaner than they found it.","Chris B.","Eldon"],["★★★★★","Helped with our hail claim start to finish. New roof, zero headaches.","Sam & Jo","Camdenton"]] },
+
+{ slug:"salon", niche:"Salon, Spa & Barber", biz:"Velvet Chair Salon & Spa", tag:"Salon, Spa & Barber · Osage Beach",
+  pal:{brand:"#9d2c5c",brand2:"#c08497",deep:"#2b0f1e",soft:"#f9e8f0"},
+  icon:"scissors", phone:"(573) 555-0109", tel:"+15735550109",
+  hero:"Walk in ordinary. Walk out feeling like the main event.",
+  sub:"Cuts, color, barbering and spa treatments in the heart of Osage Beach. Call to book — chairs fill fast on weekends.",
+  card:["Cuts, color & classic barbering","Spa & massage under one roof","Call to book — same-week chairs"],
+  blurb:"Salon, spa and barber demo that sells the phone call: services, prices-from, and weekend urgency built in.",
+  services:[
+    ["scissors","Cuts & Styling","Precision cuts and styling for women, men and kids — wash and finish included.","Cuts from $35"],
+    ["sparkle","Color & Balayage","Full color, balayage, blonding and corrective color by senior stylists.","Consult included"],
+    ["key","Barber Services","Classic cuts, hot-towel shaves and beard sculpting, walk-in friendly.","Cuts from $25"],
+    ["heart","Spa & Massage","Massage, facials and body treatments in our quiet spa suite.","From $69"],
+    ["star","Bridal & Events","On-site styling for lake weddings and events — trials available.","Packages by quote"],
+    ["brush","Nails & Finishing","Manicures, pedicures and event makeup to complete the look.","From $30"]],
+  trust:[["heart","Senior Stylists","Experienced stylists and barbers — no first-week-chair surprises."],["wallet","Prices Up Front","Clear service menu with from-prices. No register shock, ever."],["clock","Weekend Hours","Open Saturdays and Sundays for lake-weekend appointments."],["check","Clean & Calm","Hospital-grade tool sanitation and a genuinely relaxing space."]],
+  reviews:[["★★★★★","Best balayage I’ve had outside Kansas City, right here at the Lake.","Hannah T.","Osage Beach"],["★★★★★","Hot-towel shave and a proper cut. My barber for life now.","Jordan P.","Lake Ozark"],["★★★★★","Booked the spa suite for my mom’s birthday. Pure luxury, zero fuss.","Erin D.","Camdenton"]] },
+
+{ slug:"restaurant", niche:"Restaurant & Café", biz:"The Dockside Table", tag:"Restaurant & Café · Lake Ozark",
+  pal:{brand:"#7c2d12",brand2:"#b45309",deep:"#1f1108",soft:"#f9ecdd"},
+  icon:"utensils", phone:"(573) 555-0110", tel:"+15735550110",
+  hero:"Lake views, scratch-made food, zero fuss.",
+  sub:"Breakfast, lunch and dinner made from scratch, right on the water in Lake Ozark. Call ahead for tonight’s table — weekends go fast.",
+  card:["Waterfront patio seating","Scratch kitchen, local sourcing","Call ahead for weekends"],
+  blurb:"Restaurant and café demo that drives calls: hours, menu highlights, patio and private events all above the fold.",
+  services:[
+    ["utensils","Breakfast & Brunch","Skillets, biscuits and gravy, and lake-sized omelets from 7am daily.","Sat–Sun brunch till 1pm"],
+    ["flame","Lunch & Dinner","Hand-cut steaks, fresh fish, burgers and pastas from our scratch kitchen.","Kitchen open till 9pm"],
+    ["waves","Waterfront Patio","Dockside seating with boat parking — come by water or by road.","Seasonal live music"],
+    ["heart","Private Events","Rehearsals, reunions and company dinners in our lake-view room.","Groups of 10–60"],
+    ["calendar","Catering","Full-service catering for lake houses, weddings and dock parties.","Free menu consult"],
+    ["star","Daily Specials","Chef specials every day plus Friday fish fry — call for today’s board.","Call for today’s special"]],
+  trust:[["clock","Open 7 Days","Breakfast through dinner, every day of the week, all season long."],["heart","Scratch Kitchen","Sauces, dressings and desserts made in-house daily. It tastes like it."],["users","Groups Welcome","Big tables, kids’ menu and room for the whole lake crew."],["pin","Right On The Water","Dock slips for guests, sunset views from every patio table."]],
+  reviews:[["★★★★★","Came by boat, stayed for the sunset and the best fish fry at the Lake.","Rick A.","Lake Ozark"],["★★★★★","Scratch biscuits and gravy worth waking up for. Our Sunday tradition now.","Deb K.","Sunrise Beach"],["★★★★★","They hosted our rehearsal dinner for 40 and nailed every plate.","Megan S.","Osage Beach"]] }
+];
+
+/* ---------- 9 personalized demos for real businesses ---------- */
+var DEMOS = [
+{ slug:"purely-clean-loz", niche:"House Cleaning · Lake Ozark", biz:"Purely Clean LOZ", tag:"House Cleaning · Lake Ozark, MO",
+  pal:{brand:"#15803d",brand2:"#4ade80",deep:"#0f2a1a",soft:"#e6f4e4"}, icon:"sparkle", phone:"(573) 434-1722", tel:"+15734341722",
+  hero:"A spotless home, without spending your lake day cleaning it.",
+  sub:"Purely Clean LOZ keeps homes and lake houses fresh, calm and guest-ready around Lake Ozark and Osage Beach — so you can actually enjoy the Lake.",
+  card:["Local, trusted, detail-obsessed","Homes & lake houses welcome","Easy booking by phone"],
+  blurb:"Personalized demo for Purely Clean LOZ in Lake Ozark — whole-home and lake house cleaning with a fresh, green Lake Sites design.",
+  services:[
+    ["home","Whole Home Cleaning","Kitchens, baths, bedrooms and living spaces cleaned top to bottom on a schedule that fits your life.","Weekly, bi-weekly & monthly"],
+    ["waves","Lake House Cleaning","Second homes and lake houses cleaned, checked and ready before you arrive for the weekend.","Photo updates available"],
+    ["sparkle","Deep Cleans","A full reset clean for baseboards, appliances, grout and all the spots regular cleans miss.","Perfect seasonal reset"],
+    ["key","Move In and Move Out","Empty-home cleans that help you get deposits back or walk into a truly fresh start.","Fast scheduling"]],
+  trust:[["shield","Trusted Locally","A local Lake cleaner neighbors recommend by name."],["heart","Detail Obsessed","Little touches checked every visit, not rushed through."],["clock","Fits Your Schedule","Recurring or one-time, booked around your lake plans."],["check","Satisfaction Promise","Not happy with a spot? We will make it right."]],
+  reviews:[["★★★★★","Demo placeholder — a real customer review for Purely Clean LOZ would appear here on the live site.","Demo Review","Lake Ozark"],["★★★★★","Demo placeholder — reviews help new customers feel confident calling.","Demo Review","Osage Beach"],["★★★★★","Demo placeholder — this block shows Rachel's preview layout only.","Demo Review","Lake Area"]] },
+
+{ slug:"lakers-lawn-care", niche:"Landscaping & Lawn Care · Osage Beach", biz:"Lakers Lawn Care LLC", tag:"Landscaping & Lawn Care · Osage Beach, MO",
+  pal:{brand:"#166534",brand2:"#84cc16",deep:"#12291a",soft:"#e6f4e4"}, icon:"leaf", phone:"(573) 525-9995", tel:"+15735259995",
+  hero:"The sharpest lawn in Osage Beach, without lifting a mower.",
+  sub:"Lakers Lawn Care LLC handles mowing, landscaping and cleanups for homes and lake properties — reliable routes, clean edges, photo-worthy results.",
+  card:["Reliable weekly routes","Homes & lake properties","Free quotes — call today"],
+  blurb:"Personalized demo for Lakers Lawn Care LLC in Osage Beach — bold green design built for lawn, landscaping and seasonal cleanup calls.",
+  services:[
+    ["leaf","Lawn Mowing","Weekly mowing, edging and blowing for a clean, striped finish every single visit.","From weekly routes"],
+    ["sparkle","Landscaping","Beds, mulch, rock and plantings designed for Lake soil, sun and slopes.","Free consult"],
+    ["brush","Cleanups","Spring and fall cleanups, leaf removal and haul-away so your yard starts clean.","Seasonal booking"],
+    ["home","Trimming and Care","Shrub trimming, tree-line care and ongoing yard attention in one simple plan.","One simple bill"]],
+  trust:[["clock","Reliable Routes","Same day, same crew — you never wonder if we are coming."],["shield","Insured Crew","Fully insured for property and landscaping work."],["heart","Lake Property Pros","We care for second homes and send updates."],["wallet","Honest Pricing","Clear quote before we start, no surprise add-ons."]],
+  reviews:[["★★★★★","Demo placeholder — a real Lakers Lawn Care review would live here on the live site.","Demo Review","Osage Beach"],["★★★★★","Demo placeholder — this shows how social proof will look once live.","Demo Review","Lake Ozark"],["★★★★★","Demo placeholder — preview layout only, not a real testimonial.","Demo Review","Camdenton"]] },
+
+{ slug:"ashleys-cleaning", niche:"Cleaning, Detailing & Power Washing · Eldon", biz:"Ashley's Cleaning Services", tag:"Cleaning · Detailing · Power Washing · Eldon, MO",
+  pal:{brand:"#0d9488",brand2:"#2dd4bf",deep:"#083f3a",soft:"#e0f5f1"}, icon:"sparkle", phone:"(573) 832-2163", tel:"+15738322163",
+  hero:"One call cleans your house, your car, and your driveway.",
+  sub:"Ashley's Cleaning Services in Eldon does it all — home cleaning, car detailing and power washing — with friendly, local care and results you can see.",
+  card:["House, car & exterior — one team","Friendly local service in Eldon","One-time & recurring options"],
+  blurb:"Personalized demo for Ashley's Cleaning Services in Eldon — teal design covering cleaning, detailing and power washing in one place.",
+  services:[
+    ["home","Home Cleaning","Whole-home cleaning for busy families — kitchens, baths, floors and more, done right.","Recurring & one-time"],
+    ["car","Car Detailing","Interior and exterior detailing that makes your daily driver feel new again.","By appointment"],
+    ["drop","Power Washing","Driveways, siding, decks and patios washed clean of Lake grime and buildup.","Free quote"],
+    ["sparkle","One Time Cleans","Deep one-time cleans for moves, events, listings or when life just got busy.","Fast openings"]],
+  trust:[["heart","Local & Friendly","Eldon-local service that treats your home like their own."],["check","Multi-Service Pros","Clean inside, detail the car, wash the outside — one call."],["shield","Trusted & Careful","Careful with your home, car and property on every job."],["clock","Flexible Booking","One-time or recurring, scheduled around you."]],
+  reviews:[["★★★★★","Demo placeholder — a real Ashley's Cleaning review would appear here live.","Demo Review","Eldon"],["★★★★★","Demo placeholder — preview only, showing where customer words will go.","Demo Review","Lake Area"],["★★★★★","Demo placeholder — not a real testimonial, layout demonstration only.","Demo Review","Versailles"]] },
+
+{ slug:"small-roofing", niche:"Roofing · Versailles", biz:"Small Roofing LLC", tag:"Roofing · Versailles, MO",
+  pal:{brand:"#334155",brand2:"#64748b",deep:"#0f172a",soft:"#e2e8f0"}, icon:"roof", phone:"(573) 789-3095", tel:"+15737893095",
+  hero:"A strong roof over Versailles — inspected, repaired, replaced right.",
+  sub:"Small Roofing LLC helps Versailles and Lake-area homeowners with honest inspections, solid repairs and full replacements — with photos and a written quote.",
+  card:["Free roof inspections","Photo report on every job","Storm damage specialists"],
+  blurb:"Personalized demo for Small Roofing LLC in Versailles — slate design built around inspections, repairs and storm help.",
+  services:[
+    ["home","Roof Replacement","Full tear-off and replacement with quality shingles, most homes done in 1–2 days.","Free written quote"],
+    ["wrench","Roof Repairs","Leaks, missing shingles, flashing and vent repairs that actually stop the drip.","From honest assessments"],
+    ["shield","Roof Inspections","Full photo inspection with a straight-talk report — repair, monitor, or replace.","Always free"],
+    ["flame","Storm Damage Help","Documentation and adjuster support after hail and wind, handled start to finish.","Free assessment"]],
+  trust:[["shield","Photo Proof","Before, during and after photos — no taking our word for it."],["wallet","Written Quotes","Line-item pricing, no pressure games."],["clock","Fast Response","Active leaks prioritized quickly after storms."],["star","Workmanship Warranty","Installs backed in writing."]],
+  reviews:[["★★★★★","Demo placeholder — a real Small Roofing review would appear here on the live site.","Demo Review","Versailles"],["★★★★★","Demo placeholder — preview layout only, not a real customer quote.","Demo Review","Eldon"],["★★★★★","Demo placeholder — shows owners where their reviews will shine.","Demo Review","Lake Area"]] },
+
+{ slug:"quality-plumbing", niche:"Plumbing & HVAC · Sunrise Beach", biz:"Quality Plumbing Inc", tag:"Plumbing & HVAC · Sunrise Beach, MO",
+  pal:{brand:"#0284c7",brand2:"#06b6d4",deep:"#082f49",soft:"#e0f2fe"}, icon:"wrench", phone:"(573) 833-4994", tel:"+15738334994",
+  hero:"Plumbing or heating trouble in Sunrise Beach? Quality has you covered.",
+  sub:"Quality Plumbing Inc handles plumbing repairs, water heaters, and heating and cooling for Sunrise Beach and the West Side — fast, licensed and fairly priced.",
+  card:["Plumbing + HVAC in one call","Licensed & insured","West Side local — Sunrise Beach"],
+  blurb:"Personalized demo for Quality Plumbing Inc in Sunrise Beach — blue design for a dual plumbing and HVAC business.",
+  services:[
+    ["wrench","Plumbing Repairs","Leaks, drains, fixtures and emergencies fixed right the first time.","Fast response"],
+    ["flame","Water Heaters","Tank and tankless repair and replacement, sized right for your home.","Installs available"],
+    ["thermometer","Heating and Cooling","Furnace and AC service, repair and seasonal checkups for year-round comfort.","All major brands"],
+    ["home","New Installs","New plumbing and HVAC installs for remodels, additions and lake homes.","Free estimates"]],
+  trust:[["clock","Fast Local Response","Sunrise Beach based — we are already on your side of the Lake."],["shield","Licensed & Insured","Qualified pros for both plumbing and HVAC."],["wallet","Upfront Pricing","Price approved before work starts."],["heart","Quality By Name","Work done to earn the name on the truck."]],
+  reviews:[["★★★★★","Demo placeholder — a real Quality Plumbing review would live here live.","Demo Review","Sunrise Beach"],["★★★★★","Demo placeholder — preview only, not a real testimonial.","Demo Review","Laurie"],["★★★★★","Demo placeholder — layout demonstration for Rachel's pitch.","Demo Review","Lake Area"]] },
+
+{ slug:"la-costenita", niche:"Mexican Restaurant · Osage Beach", biz:"La Costenita Mexican Restaurant", tag:"Mexican Restaurant · Osage Beach, MO",
+  pal:{brand:"#b91c1c",brand2:"#ea580c",deep:"#2b0f0f",soft:"#fef2f2"}, icon:"utensils", phone:"(573) 552-8674", tel:"+15735528674",
+  hero:"Real Mexican flavor, right in the heart of Osage Beach.",
+  sub:"La Costenita serves generous plates, fresh flavors and warm, family-owned hospitality in Osage Beach. Call ahead, bring the family, leave happy and full.",
+  card:["Family owned & welcoming","Lunch & dinner favorites","Call ahead for orders"],
+  blurb:"Personalized demo for La Costenita Mexican Restaurant in Osage Beach — warm red design that drives calls and hungry visitors.",
+  services:[
+    ["utensils","Full Menu","All your Mexican favorites made fresh — tacos, enchiladas, fajitas and more.","Dine in & takeout"],
+    ["clock","Lunch and Dinner","Quick, satisfying lunches and relaxed family dinners, every day we are open.","Call for hours"],
+    ["phone","Call Ahead Orders","Call your order ahead and skip the wait — hot and ready when you arrive.","(573) 552-8674"],
+    ["heart","Family Owned","Family owned and proud to serve Osage Beach and Lake visitors alike.","Welcome in"]],
+  trust:[["heart","Family Owned","Real family hospitality in every visit."],["sparkle","Fresh & Generous","Big portions, fresh ingredients, fair prices."],["pin","Osage Beach Central","Easy to find, easy to park, easy to love."],["users","Groups Welcome","Families and lake crews welcome at one big table."]],
+  reviews:[["★★★★★","Demo placeholder — a real La Costenita diner review would appear here live.","Demo Review","Osage Beach"],["★★★★★","Demo placeholder — preview layout only, not a real quote.","Demo Review","Lake Ozark"],["★★★★★","Demo placeholder — shows where Google reviews will be featured.","Demo Review","Camdenton"]] },
+
+{ slug:"tavern-trattoria", niche:"Italian Restaurant · Laurie", biz:"The Tavern Trattoria", tag:"Italian Restaurant · Laurie, MO",
+  pal:{brand:"#92400e",brand2:"#b45309",deep:"#2b1a0e",soft:"#fdf3e0"}, icon:"utensils", phone:"", tel:"", email:"taverntrattoria@gmail.com", noPhone:true,
+  hero:"A cozy Italian table on the West Side — worth the drive to Laurie.",
+  sub:"The Tavern Trattoria brings Italian favorites, warm hospitality and a relaxed tavern feel to Laurie. Message us to reserve your table tonight.",
+  card:["Italian favorites, made with care","Date night & family friendly","West Side favorite in Laurie"],
+  blurb:"Personalized demo for The Tavern Trattoria in Laurie — warm brown Italian design with a message-to-reserve button (no phone was listed).",
+  services:[
+    ["utensils","Italian Favorites","Classic Italian plates and tavern favorites, served hot and generous.","Seasonal specials"],
+    ["heart","Date Night and Family","Cozy enough for two, welcoming enough for the whole family.","Reserve by message"],
+    ["star","West Side Favorite","A Laurie favorite for locals and lake visitors on the West Side.","In Laurie, MO"],
+    ["users","Groups Welcome","Gatherings, celebrations and group dinners — message us to plan it.","Groups welcome"]],
+  trust:[["heart","Warm Hospitality","You are a guest at our table, not just a ticket."],["sparkle","Made With Care","Sauces and plates prepared with real attention."],["pin","Laurie Local","Proudly serving Laurie and the West Side."],["check","Easy Reservations","Just send a message — we will confirm your table."]],
+  reviews:[["★★★★★","Demo placeholder — a real Tavern Trattoria review would appear here live.","Demo Review","Laurie"],["★★★★★","Demo placeholder — preview only, not a real diner quote.","Demo Review","Sunrise Beach"],["★★★★★","Demo placeholder — layout demo for Rachel's outreach.","Demo Review","Lake Area"]] },
+
+{ slug:"kon-tiki-resort", niche:"Lake Resort Lodging · Camdenton", biz:"Kon-Tiki Resort", tag:"Lake Resort · 13 Units · Camdenton, MO",
+  pal:{brand:"#0f766e",brand2:"#14b8a6",deep:"#083f3a",soft:"#e0f5f1"}, icon:"waves", phone:"(573) 873-5320", tel:"+15738735320",
+  hero:"13 cozy units, right on the water in Camdenton.",
+  sub:"Kon-Tiki Resort is a classic, friendly lake resort in Camdenton — cozy units, water access and easy family stays. Call to book your lake getaway.",
+  card:["13 cozy units on the water","Family stays welcome","Call to book direct"],
+  blurb:"Personalized demo for Kon-Tiki Resort in Camdenton — tropical teal design selling direct phone bookings for its 13 units.",
+  services:[
+    ["home","13 Cozy Units","Comfortable, welcoming units for couples, families and fishing crews.","Call for availability"],
+    ["waves","On the Water","Lake access, dock time and sunset views right at the resort.","Bring the boat"],
+    ["users","Family Stays","Room for families and groups to spread out and relax together.","Multi-unit stays"],
+    ["phone","Call to Book","Book direct by phone for the best help picking your unit and dates.","(573) 873-5320"]],
+  trust:[["waves","True Lake Stay","On the water in Camdenton — not just near it."],["heart","Friendly Hosts","Local, personal help from booking to checkout."],["wallet","Book Direct & Save","Call direct instead of paying booking-site fees."],["clock","Easy Planning","Questions about boats, units or dates? Just call."]],
+  reviews:[["★★★★★","Demo placeholder — a real Kon-Tiki guest review would appear here live.","Demo Review","Camdenton"],["★★★★★","Demo placeholder — preview only, not a real guest quote.","Demo Review","Lake Area"],["★★★★★","Demo placeholder — shows where guest stories will build trust.","Demo Review","Osage Beach"]] },
+
+{ slug:"lewis-marina", niche:"Marina & Boatworks · Eldon", biz:"Lewis Marina & Boatworks", tag:"Marina · Boat Rentals & Repair · Eldon, MO",
+  pal:{brand:"#1e40af",brand2:"#0284c7",deep:"#0a1e42",soft:"#e0ecfe"}, icon:"waves", phone:"(573) 365-0781", tel:"+15733650781",
+  hero:"Rent it, launch it, fix it — Lewis Marina handles your lake day.",
+  sub:"Lewis Marina & Boatworks in Eldon offers boat rentals, skilled boatworks and repair, and friendly marina service from people who know the Lake.",
+  card:["Rentals, repair & marina in one stop","Local & friendly Eldon team","Call for availability"],
+  blurb:"Personalized demo for Lewis Marina & Boatworks in Eldon — deep blue marina design for rentals, repair and service calls.",
+  services:[
+    ["waves","Boat Rentals","Get on the water fast with rental boats ready for your lake day.","Call to reserve"],
+    ["wrench","Boatworks and Repair","Repairs and boatworks by a team that keeps Lake boats running all season.","Service by appointment"],
+    ["home","Marina Services","Launch, dock and marina help so your time goes to the water, not the ramp.","Seasonal services"],
+    ["heart","Local and Friendly","Eldon-local, straight-talking and happy to help first-timers and regulars.","Stop by or call"]],
+  trust:[["heart","Local & Friendly","Real Lake people, honest advice, no pressure."],["shield","Skilled Boatworks","Repair work done carefully and correctly."],["clock","Season Ready","Get serviced and launched before the big weekends."],["wallet","Straight Pricing","Clear talk on costs before work begins."]],
+  reviews:[["★★★★★","Demo placeholder — a real Lewis Marina customer review would appear here live.","Demo Review","Eldon"],["★★★★★","Demo placeholder — preview layout only, not a real quote.","Demo Review","Lake Area"],["★★★★★","Demo placeholder — demonstration block for Rachel's pitch.","Demo Review","Gravois Mills"]] }
+];
+var ALL_SITES = TPLS.concat(DEMOS);
+
+/* ---------- rendering ---------- */
+function starsRow() {
+  var s = ""; for (var i = 0; i < 5; i++) s += ic(P.star, 16);
+  return s;
+}
+/* gallery cards */
+var grid = document.getElementById("g-grid");
+TPLS.forEach(function(t) {
+  var card = document.createElement("article");
+  card.className = "g-card g-card--" + themeOf(t.slug);
+  card.innerHTML =
+    '<a class="g-preview" href="#/' + t.slug + '" style="--pv:linear-gradient(125deg,' + t.pal.deep + ',' + t.pal.brand + ' 135%)">' +
+      '<span class="pv-tag">Sample Template</span>' +
+      '<span class="pv-name">' + t.biz + '</span>' +
+      '<span class="pv-head">' + t.hero + '</span>' +
+    '</a>' +
+    '<div class="g-card-body">' +
+      '<div class="niche">' + t.niche + '</div><div class="look-tag">Look: ' + THEME_NAMES[themeOf(t.slug)] + ' · Unique layout</div>' +
+      '<p>' + t.blurb + '</p>' +
+      '<div class="g-card-actions">' +
+        '<a class="btn-view" href="#/' + t.slug + '">View live demo ' + ic(P.arrow, 16) + '</a>' +
+      '</div>' +
+    '</div>';
+  grid.appendChild(card);
+});
+
+/* template pages */
+var root = document.getElementById("tpl-root");
+TPLS.forEach(function(t) {
+  var pal = t.pal;
+  var sec = document.createElement("main");
+  sec.className = "view tpl variant-" + themeOf(t.slug);
+  sec.id = "view-" + t.slug;
+  sec.style.setProperty("--brand", pal.brand);
+  sec.style.setProperty("--brand2", pal.brand2);
+  sec.style.setProperty("--deep", pal.deep);
+  sec.style.setProperty("--soft", pal.soft);
+
+  var services = t.services.map(function(s) {
+    return '<div class="svc"><div class="ic">' + ic(P[s[0]], 23) + '</div><h3>' + s[1] + '</h3><p>' + s[2] + '</p><div class="price">' + s[3] + '</div></div>';
+  }).join("");
+  var trust = t.trust.map(function(s) {
+    return '<div class="trust"><div class="ic">' + ic(P[s[0]], 24) + '</div><h3>' + s[1] + '</h3><p>' + s[2] + '</p></div>';
+  }).join("");
+  var revs = t.reviews.map(function(r) {
+    return '<div class="rev"><div class="stars">' + starsRow() + '</div><p>“' + r[1] + '”</p><div class="who">' + r[2] + '<small>' + r[3] + ' · Sample review</small></div></div>';
+  }).join("");
+  var towns = TOWNS.map(function(tn) { return '<span>' + ic(P.pin, 15) + tn + '</span>'; }).join("");
+  var cardList = t.card.map(function(c) { return '<li>' + ic(P.check, 19) + '<span>' + c + '</span></li>'; }).join("");
+
+  sec.innerHTML =
+    '<div class="tpl-bar"><div class="tpl-bar-in">' +
+      '<a href="#/">' + ic(P.back, 15) + ' All templates</a>' +
+      '<span class="sample-flag">Sample Template</span>' +
+      '<span>This is a demo site by Lake Sites — business name, number &amp; reviews are samples.</span>' +
+    '</div></div>' +
+
+    '<header class="tpl-head"><div class="tpl-head-in">' +
+      '<div class="tpl-logo">' + ic(P[t.icon], 24) + '</div>' +
+      '<div class="tpl-biz">' + t.biz + '<small>' + t.tag + '</small></div>' +
+      '<nav class="tpl-nav"><a href="#/' + t.slug + '" data-jump="services">Services</a><a href="#/' + t.slug + '" data-jump="reviews">Reviews</a><a href="#/' + t.slug + '" data-jump="area">Service Area</a></nav>' +
+      '<a class="call-chip" href="tel:' + t.tel + '">' + ic(P.phone, 16) + t.phone + '</a>' +
+    '</div></header>' +
+
+    '<section class="tpl-hero"><div class="tpl-hero-in">' +
+      '<div>' +
+        '<span class="kicker">' + ic(P.star, 14) + ' Sample template — ' + t.niche + '</span>' +
+        '<h1>' + t.hero + '</h1>' +
+        '<p>' + t.sub + '</p>' +
+        '<div class="tpl-cta-row">' +
+          '<a class="cta-call" href="tel:' + t.tel + '">' + ic(P.phone, 19) + ' Call ' + t.phone + '</a>' +
+          '<a class="cta-ghost" href="#/' + t.slug + '" data-jump="services">See services &amp; prices</a>' +
+        '</div>' +
+      '</div>' +
+      '<aside class="hero-card"><h3>Why customers call us</h3><ul>' + cardList + '</ul></aside>' +
+    '</div></section>' +
+
+    '<section class="tpl-sec" data-anchor="services">' +
+      '<div class="sec-tag">What we do</div><h2>Services &amp; straight-up pricing</h2>' +
+      '<p class="sec-sub">Everything ' + t.biz + ' offers, in plain language with honest starting prices — the way customers actually want to read it.</p>' +
+      '<div class="svc-grid">' + services + '</div>' +
+    '</section>' +
+
+    '<section class="tpl-sec">' +
+      '<div class="sec-tag">The promise</div><h2>Why the Lake trusts ' + t.biz + '</h2>' +
+      '<p class="sec-sub">Four reasons neighbors call us first — and call us back.</p>' +
+      '<div class="trust-grid">' + trust + '</div>' +
+    '</section>' +
+
+    '<section class="tpl-sec" data-anchor="reviews">' +
+      '<div class="sec-tag">Reviews</div><h2>What customers say</h2>' +
+      '<p class="sec-sub">Real reviews would live here on a live client site.</p>' +
+      '<span class="rev-note">Sample reviews — placeholder text for demonstration only</span>' +
+      '<div class="rev-grid">' + revs + '</div>' +
+    '</section>' +
+
+    '<section class="tpl-sec" data-anchor="area">' +
+      '<div class="sec-tag">Service area</div><h2>Proudly serving the whole Lake area</h2>' +
+      '<p class="sec-sub">' + t.biz + ' serves homes and businesses across Lake of the Ozarks, including:</p>' +
+      '<div class="area-chips">' + towns + '</div>' +
+    '</section>' +
+
+    '<div class="tpl-banner"><div class="tpl-banner-in">' +
+      '<div><h2>Ready when you are.</h2><p>One call is all it takes — we’ll take it from there.</p></div>' +
+      '<a class="cta-call" href="tel:' + t.tel + '">' + ic(P.phone, 19) + ' Call ' + t.phone + '</a>' +
+    '</div></div>' +
+
+    '<footer class="tpl-foot"><div class="credit">' +
+      '<span><b>' + t.biz + '</b> is a fictional sample business shown as a website template. Phone number, prices and reviews are samples.</span>' +
+      '<span>Website by <b>Lake Sites</b>, made by <b>Rachel Donovan</b></span>' +
+    '</div></footer>' +
+
+    '<div class="callbar">' +
+      '<a class="cb-text" href="sms:' + t.tel + '">Text us</a>' +
+      '<a href="tel:' + t.tel + '">' + ic(P.phone, 19) + ' Tap to Call · ' + t.phone + '</a>' +
+    '</div>';
+
+  sec.querySelectorAll("[data-jump]").forEach(function(a) {
+    a.addEventListener("click", function(e) {
+      e.preventDefault();
+      var target = sec.querySelector('[data-anchor="' + a.getAttribute("data-jump") + '"]');
+      if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  });
+  root.appendChild(sec);
+});
+
+/* ---------- personalized demo gallery cards ---------- */
+var realGrid = document.getElementById("g-grid-real");
+if (realGrid) {
+  DEMOS.forEach(function(t) {
+    var card = document.createElement("article");
+    card.className = "g-card g-card--" + themeOf(t.slug);
+    var ctaLabel = t.noPhone ? "Message us to reserve" : ("Call " + t.phone);
+    card.innerHTML =
+      '<a class="g-preview" href="#/' + t.slug + '" style="--pv:linear-gradient(125deg,' + t.pal.deep + ',' + t.pal.brand + ' 135%)">' +
+        '<span class="pv-tag">Personalized Demo</span>' +
+        '<span class="pv-name">' + t.biz + '</span>' +
+        '<span class="pv-head">' + t.hero + '</span>' +
+      '</a>' +
+      '<div class="g-card-body">' +
+        '<div class="niche">' + t.niche + '</div><div class="look-tag">Look: ' + THEME_NAMES[themeOf(t.slug)] + ' · Unique layout</div>' +
+        '<p>' + t.blurb + '</p>' +
+        '<p style="flex:0;font-size:13.5px;"><strong style="color:var(--g-ink);">' + (t.noPhone ? ('Email: ' + t.email) : ('Phone: ' + t.phone)) + '</strong> · Free demo preview built for this business</p>' +
+        '<div class="g-card-actions">' +
+          '<a class="btn-view" href="#/' + t.slug + '">View their demo ' + ic(P.arrow, 16) + '</a>' +
+        '</div>' +
+      '</div>';
+    realGrid.appendChild(card);
+  });
+}
+
+/* ---------- personalized demo pages ---------- */
+DEMOS.forEach(function(t) {
+  var pal = t.pal;
+  var sec = document.createElement("main");
+  sec.className = "view tpl variant-" + themeOf(t.slug);
+  sec.id = "view-" + t.slug;
+  sec.style.setProperty("--brand", pal.brand);
+  sec.style.setProperty("--brand2", pal.brand2);
+  sec.style.setProperty("--deep", pal.deep);
+  sec.style.setProperty("--soft", pal.soft);
+  var services = t.services.map(function(s) {
+    return '<div class="svc"><div class="ic">' + ic(P[s[0]] || P.check, 23) + '</div><h3>' + s[1] + '</h3><p>' + s[2] + '</p><div class="price">' + s[3] + '</div></div>';
+  }).join("");
+  var trust = t.trust.map(function(s) {
+    return '<div class="trust"><div class="ic">' + ic(P[s[0]], 24) + '</div><h3>' + s[1] + '</h3><p>' + s[2] + '</p></div>';
+  }).join("");
+  var revs = t.reviews.map(function(r) {
+    return '<div class="rev"><div class="stars">' + starsRow() + '</div><p>“' + r[1] + '”</p><div class="who">' + r[2] + '<small>' + r[3] + ' · Demo placeholder</small></div></div>';
+  }).join("");
+  var towns = TOWNS.map(function(tn) { return '<span>' + ic(P.pin, 15) + tn + '</span>'; }).join("");
+  var cardList = t.card.map(function(c) { return '<li>' + ic(P.check, 19) + '<span>' + c + '</span></li>'; }).join("");
+  var mainCta, chipCta, bannerCta, callbarHtml;
+  if (t.noPhone) {
+    mainCta = '<a class="cta-call" href="mailto:' + t.email + '">Message us to reserve</a>';
+    chipCta = '<a class="call-chip" href="mailto:' + t.email + '">Message us to reserve</a>';
+    bannerCta = '<a class="cta-call" href="mailto:' + t.email + '">Message us to reserve</a>';
+    callbarHtml = '<div class="callbar"><a href="mailto:' + t.email + '">Message us to reserve · ' + t.email + '</a></div>';
+  } else {
+    mainCta = '<a class="cta-call" href="tel:' + t.tel + '">' + ic(P.phone, 19) + ' Call ' + t.phone + '</a>';
+    chipCta = '<a class="call-chip" href="tel:' + t.tel + '">' + ic(P.phone, 16) + t.phone + '</a>';
+    bannerCta = '<a class="cta-call" href="tel:' + t.tel + '">' + ic(P.phone, 19) + ' Call ' + t.phone + '</a>';
+    callbarHtml = '<div class="callbar"><a class="cb-text" href="sms:' + t.tel + '">Text us</a><a href="tel:' + t.tel + '">' + ic(P.phone, 19) + ' Tap to Call · ' + t.phone + '</a></div>';
+  }
+  sec.innerHTML =
+    '<div class="tpl-bar"><div class="tpl-bar-in">' +
+      '<a href="#/">' + ic(P.back, 15) + ' All demos</a>' +
+      '<span class="sample-flag">Free Demo Preview</span>' +
+      '<span>This is a free demo preview built for ' + t.biz + ' by Lake Sites — not yet their live website.</span>' +
+    '</div></div>' +
+    '<header class="tpl-head"><div class="tpl-head-in">' +
+      '<div class="tpl-logo">' + ic(P[t.icon], 24) + '</div>' +
+      '<div class="tpl-biz">' + t.biz + '<small>' + t.tag + '</small></div>' +
+      '<nav class="tpl-nav"><a href="#/' + t.slug + '" data-jump="services">Services</a><a href="#/' + t.slug + '" data-jump="reviews">Reviews</a><a href="#/' + t.slug + '" data-jump="area">Service Area</a></nav>' +
+      chipCta +
+    '</div></header>' +
+    '<section class="tpl-hero"><div class="tpl-hero-in">' +
+      '<div>' +
+        '<span class="kicker">' + ic(P.star, 14) + ' Free demo preview for ' + t.biz + '</span>' +
+        '<h1>' + t.hero + '</h1>' +
+        '<p>' + t.sub + '</p>' +
+        '<div class="tpl-cta-row">' + mainCta +
+          '<a class="cta-ghost" href="#/' + t.slug + '" data-jump="services">See services</a>' +
+        '</div>' +
+        '<p style="font-size:13.5px;opacity:.85;margin-top:16px;">This free demo preview was built for ' + t.biz + ' to show what their website could look like — made by Lake Sites.</p>' +
+      '</div>' +
+      '<aside class="hero-card"><h3>Why customers choose us</h3><ul>' + cardList + '</ul></aside>' +
+    '</div></section>' +
+    '<section class="tpl-sec" data-anchor="services">' +
+      '<div class="sec-tag">What we do</div><h2>Services</h2>' +
+      '<p class="sec-sub">Everything ' + t.biz + ' offers, in plain language — exactly how customers want to find it on their phone.</p>' +
+      '<div class="svc-grid">' + services + '</div>' +
+    '</section>' +
+    '<section class="tpl-sec">' +
+      '<div class="sec-tag">The promise</div><h2>Why the Lake trusts ' + t.biz + '</h2>' +
+      '<p class="sec-sub">Four reasons neighbors call first — and call back.</p>' +
+      '<div class="trust-grid">' + trust + '</div>' +
+    '</section>' +
+    '<section class="tpl-sec" data-anchor="reviews">' +
+      '<div class="sec-tag">Reviews</div><h2>What customers will say</h2>' +
+      '<p class="sec-sub">On the live site, real reviews from ' + t.biz + ' customers will live here.</p>' +
+      '<span class="rev-note">Demo placeholder reviews — shown only to preview the layout, not real testimonials</span>' +
+      '<div class="rev-grid">' + revs + '</div>' +
+    '</section>' +
+    '<section class="tpl-sec" data-anchor="area">' +
+      '<div class="sec-tag">Service area</div><h2>Proudly serving the Lake area</h2>' +
+      '<p class="sec-sub">' + t.biz + ' serves customers across Lake of the Ozarks, including:</p>' +
+      '<div class="area-chips">' + towns + '</div>' +
+    '</section>' +
+    '<div class="tpl-banner"><div class="tpl-banner-in">' +
+      '<div><h2>Like what you see, ' + t.biz + '?</h2><p>This demo can go live as your real website — fast, phone-first, and easy to update.</p></div>' +
+      bannerCta +
+    '</div></div>' +
+    '<footer class="tpl-foot"><div class="credit">' +
+      '<span><b>' + t.biz + '</b> — free demo preview built for this business. Not yet their live website. Services shown are a starting draft to be confirmed with the business.</span>' +
+      '<span>Website demo by <b>Lake Sites</b>, made by <b>Rachel Donovan</b></span>' +
+    '</div></footer>' +
+    callbarHtml;
+  sec.querySelectorAll("[data-jump]").forEach(function(a) {
+    a.addEventListener("click", function(e) {
+      e.preventDefault();
+      var target = sec.querySelector('[data-anchor="' + a.getAttribute("data-jump") + '"]');
+      if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  });
+  root.appendChild(sec);
+});
+
+/* ---------- personalized demos: every business file from the demos folder ---------- */
+var BIZ = [
+  {f:"a-better-electric", n:"A Better Electric Heating & Air", t:"HVAC and Electrical in Sunrise Beach, MO"},
+  {f:"a-plus-circuit", n:"A+ Circuit Solutions, Inc.", t:"Electrician in Springfield, MO"},
+  {f:"above-beyond-roofing", n:"Above & Beyond Roofing", t:"Roofing in Osage Beach, MO"},
+  {f:"alford-and-sons", n:"Alford and Sons Auto", t:"Auto Repair in Eldon, MO"},
+  {f:"all-american-heating-warsaw", n:"All American Heating & Cooling", t:"Heating and Cooling in Warsaw, MO"},
+  {f:"all-pro-exterior-tipton", n:"All Pro Exterior & Contracting LLC", t:"Roofing and Contracting in Tipton, MO"},
+  {f:"allison-technical", n:"Allison Technical Contract Services", t:"Contractor and Custom Builder in Camdenton, MO"},
+  {f:"asap-plumbing", n:"ASAP Plumbing & Rooter", t:"Plumbing in Osage Beach, MO"},
+  {f:"ashleys-cleaning-services", n:"Ashley's Cleaning Services", t:"Cleaning, Detailing and Power Washing in Eldon, MO"},
+  {f:"bc-mowing", n:"BC Mowing & Landscaping LLC", t:"Lawn Care and Landscaping in Springfield, MO"},
+  {f:"beastly-construction", n:"Beastly Construction", t:"Contractor and Remodeling in Springfield, MO"},
+  {f:"blue-heron-bakery", n:"Blue Heron Bakery Cafe", t:"Bakery and Cafe in Springfield, MO"},
+  {f:"browns-body-shop", n:"Brown's Body Shop", t:"Auto Body and Repair in Camdenton, MO"},
+  {f:"bullock-septic", n:"Bullock Septic", t:"Septic Pumping and Install in Gravois Mills, MO"},
+  {f:"burge-backyard-care", n:"Burge Backyard Care", t:"Lawn Care and Landscaping in Marshall, MO"},
+  {f:"chic-salon-tanning", n:"Chic Salon & Tanning", t:"Salon and Tanning in Marshall, MO"},
+  {f:"comfort-zone", n:"Comfort Zone AC & Heating", t:"Heating and Cooling in Camdenton, MO"},
+  {f:"contractor-carlos", n:"Contractor Carlos Cleaning Services", t:"Cleaning and Lawn Care in Sedalia, MO"},
+  {f:"controlled-heating", n:"Controlled Heating & Cooling", t:"Heating and Cooling in Osage Beach, MO"},
+  {f:"cooks-lawn-care", n:"Cooks Lawn Care Service", t:"Lawn Care in Springfield, MO"},
+  {f:"crown-bladez", n:"Crown and Bladez Barbershop", t:"Barbershop and Salon in Springfield, MO"},
+  {f:"d-details", n:"D-Details (Expert Car Care Solutions)", t:"Auto Detailing in Springfield, MO"},
+  {f:"daves-villas", n:"Daves Villas (Cute Water Villas)", t:"Lake Vacation Rentals in Village of Four Seasons, MO"},
+  {f:"divine-moments", n:"Divine Moments Photography", t:"Photography in Eldon, MO"},
+  {f:"dream-cleaning-pro", n:"Dream Cleaning Pro LLC", t:"Cleaning in Sedalia, MO"},
+  {f:"driftwood-spa-salon", n:"Driftwood 2 Spa & Salon", t:"Salon and Spa in Camdenton, MO"},
+  {f:"elite-shine-detailing", n:"Elite Shine Auto & Marine Detailing", t:"Auto and Marine Detailing in Lake of the Ozarks area, MO"},
+  {f:"embry-lawn-snow", n:"Embry Lawn & Snow Services", t:"Lawn Care and Snow Removal in Sedalia, MO"},
+  {f:"fj-propeller", n:"FJ Propeller Midwest", t:"Propeller Repair in Osage Beach, MO"},
+  {f:"garber-motors", n:"Garber Motors", t:"Auto Repair in Versailles, MO"},
+  {f:"hc-plumbing-electrical", n:"H&C Plumbing & Electrical", t:"Plumbing and Electrical in Warsaw, MO"},
+  {f:"hvac-central-plumbing", n:"H-VAC & Central Plumbing", t:"Heating, Cooling and Plumbing in Springfield, MO"},
+  {f:"homeland-roofing", n:"Homeland Roofing LLC", t:"Roofing in Marshall, MO"},
+  {f:"homeworx", n:"Homeworx Building Solutions", t:"Contracting and Building in Osage Beach, MO"},
+  {f:"hope-lutheran-chapel", n:"Hope Lutheran Chapel", t:"Church in Osage Beach, MO"},
+  {f:"ivy-bend-land-office", n:"Ivy Bend Land Office", t:"Real Estate and Land Sales in Stover (Ivy Bend), MO"},
+  {f:"ivy-bend-resort", n:"Ivy Bend Resort / Surfside Bay Bar & Grill", t:"Resort, Marina and Bar & Grill in Stover (Ivy Bend), MO"},
+  {f:"jic-collision", n:"JIC Collision", t:"Auto Body and Collision Repair in Marshall, MO"},
+  {f:"jm-heating-cooling", n:"JM Heating & Cooling", t:"Heating and Cooling in Springfield, MO"},
+  {f:"kon-tiki-resort", n:"Kon-Tiki Resort", t:"Lake Resort and Lodging in Camdenton, MO"},
+  {f:"la-costenita", n:"La Costenita Mexican Restaurant", t:"Mexican Restaurant in Osage Beach, MO"},
+  {f:"loz-yoga-fitness", n:"Lake of the Ozarks Yoga & Fitness", t:"Yoga and Fitness in Lake Ozark, MO"},
+  {f:"lakers-lawn-care", n:"Lakers Lawn Care LLC", t:"Landscaping and Lawn Care in Osage Beach, MO"},
+  {f:"lewis-marina", n:"Lewis Marina & Boatworks", t:"Marina and Boat Services in Eldon, MO"},
+  {f:"liebi-mechanical", n:"Liebi Mechanical LLC", t:"Heating and Cooling in California, MO"},
+  {f:"lil-miss-smokin-jones", n:"Lil Miss Smokin Jones BBQ", t:"BBQ Restaurant in Osage Beach, MO"},
+  {f:"loto-groom-room", n:"LOTO Groom Room", t:"Pet Grooming in Camdenton, MO"},
+  {f:"loz-lifestyle", n:"LOZ Lifestyle Management", t:"Property Management and Concierge in Osage Beach area, MO"},
+  {f:"loz-mobile-auto", n:"LOZ Mobile Auto Repair", t:"Mobile Auto Repair in Eldon, MO"},
+  {f:"mikayla-christensen-cleaning", n:"Mikayla Christensen - Professional Cleaning", t:"Cleaning in Sedalia, MO"},
+  {f:"muscle-mania-fitness", n:"Muscle Mania Fitness", t:"Gym and Fitness in Gravois Mills, MO"},
+  {f:"nautifish-rum-bar", n:"NautiFish Rum Bar", t:"Restaurant and Bar in Camdenton, MO"},
+  {f:"osage-bluff-marina", n:"Osage Bluff Marina", t:"Marina on Truman Lake in Warsaw, MO"},
+  {f:"patio-52-bar-grill", n:"Patio 52 Bar & Grill", t:"Bar & Grill in Stover, MO"},
+  {f:"patriot-point-marina", n:"Patriot Point Marina", t:"Marina and Boat Repair in Stover (Ivy Bend), MO"},
+  {f:"plaster-heating-cooling", n:"Plaster Heating and Cooling LLC", t:"Heating and Cooling in Springfield, MO"},
+  {f:"plowboys-bbq", n:"Plowboys BBQ", t:"BBQ Restaurant in Marshall, MO"},
+  {f:"plumb-rite", n:"Plumb-Rite Plumbing", t:"Plumbing in Springfield, MO"},
+  {f:"precision-auto-tire", n:"Precision Auto and Tire Services", t:"Auto Repair and Tires in Osage Beach, MO"},
+  {f:"precision-paint-worx", n:"Precision Paint Worx", t:"Marine Paint and Detailing in Osage Beach, MO"},
+  {f:"pure-detailing-loz", n:"Pure Detailing LOZ", t:"Boat Detailing in Lake Ozark, MO"},
+  {f:"purely-clean-loz", n:"Purely Clean LOZ", t:"House Cleaning in Lake Ozark, MO"},
+  {f:"quality-plumbing", n:"Quality Plumbing Inc", t:"Plumbing and HVAC in Sunrise Beach, MO"},
+  {f:"rjs-family-restaurant", n:"RJ's Family Restaurant", t:"Family Restaurant in Camdenton, MO"},
+  {f:"robinson-roofing-sedalia", n:"Robinson Roofing KC Sedalia", t:"Roofing in Sedalia, MO"},
+  {f:"rubio-lawn-care", n:"Rubio Lawn Care & Tree Services LLC", t:"Lawn Care and Tree Service in Marshall, MO"},
+  {f:"scotts-heating-air", n:"Scott's Heating & Air", t:"Heating and Cooling in Camdenton, MO"},
+  {f:"small-roofing", n:"Small Roofing LLC", t:"Roofing in Versailles, MO"},
+  {f:"sparkling-cleaning-sedalia", n:"Sparkling Cleaning Services", t:"Commercial Cleaning in Sedalia, MO"},
+  {f:"stokes-dock", n:"Stokes Dock Co", t:"Dock and Boat Lift Services in Osage Beach, MO"},
+  {f:"stokes-landscaping", n:"Stokes Landscaping Design", t:"Landscaping and Lawn Care in Linn Creek, MO"},
+  {f:"sundown-home-solutions", n:"Sundown Home Solutions", t:"HVAC and Plumbing in Camdenton, MO"},
+  {f:"tavern-at-trails-end", n:"Tavern at Trails End", t:"Restaurant in Camdenton, MO"},
+  {f:"lake-carpet-cleaning", n:"The Lake Carpet Cleaning", t:"Carpet Cleaning in Camdenton, MO"},
+  {f:"tavern-trattoria", n:"The Tavern Trattoria", t:"Italian Restaurant in Laurie, MO"},
+  {f:"watts-wrenching", n:"Watt's Wrenching Auto Repair", t:"Auto Repair in Versailles, MO"},
+  {f:"weber-automotive", n:"Weber Automotive Works", t:"Auto Repair in Eldon, MO"},
+  {f:"wells-tire-auto", n:"Wells Tire & Auto, LLC", t:"Auto Repair and Tires in Springfield, MO"},
+  {f:"wicked-detailing", n:"Wicked Detailing", t:"Boat Detailing in Lake Ozark, MO"},
+  {f:"point-randall-resort", n:"Point Randall Resort", t:"Lodging and Rentals in Lake Ozark, MO"},
+  {f:"baxters-lakeside-grille", n:"Baxter's Lakeside Grille", t:"Restaurant in Lake Ozark, MO"},
+  {f:"ellerman-roofing-and-remodeling", n:"Ellerman Roofing & Remodeling", t:"Roofing in Osage Beach, MO"},
+  {f:"ozarks-nails", n:"Ozarks Nails", t:"Salon in Osage Beach, MO"},
+  {f:"boercker-auto-and-marine", n:"Boercker Auto & Marine", t:"Auto Repair in Linn Creek, MO"},
+  {f:"paradise-marina-and-watersports", n:"Paradise Marina and Watersports", t:"Marina and Boat Services in Lake Ozark, MO"},
+  {f:"twisted-tonys", n:"Twisted Tony's", t:"Restaurant in Camdenton, MO"},
+  {f:"doctor-rooter-and-plumbing-llc", n:"Doctor Rooter And Plumbing LLC", t:"Plumbing in Camdenton, MO"},
+  {f:"shrimpdaddys", n:"ShrimpDaddy's", t:"Restaurant in Sunrise Beach, MO"},
+  {f:"bass-point-resort", n:"Bass Point Resort", t:"Lodging and Rentals in Gravois Mills, MO"},
+  {f:"whittles-pub-and-grub", n:"Whittles Pub & Grub", t:"Restaurant in Eldon, MO"},
+  {f:"maid-you-look-cleaning-company", n:"Maid You Look Cleaning Company", t:"Cleaning Service in Eldon, MO"},
+  {f:"el-espolon", n:"El Espolon", t:"Restaurant in Sedalia, MO"},
+  {f:"long-shoal-marina", n:"Long Shoal Marina", t:"Marina and Boat Services in Warsaw, MO"},
+  {f:"lovers-leap-adult-boutique", n:"Lovers Leap Adult Boutique", t:"Retail Shop in Osage Beach, MO"},
+  {f:"encore-lakeside-grill-and-sky-bar", n:"Encore Lakeside Grill & Sky Bar", t:"Restaurant in Lake Ozark, MO"},
+  {f:"the-resort-at-the-lake-of-the-ozarks", n:"The Resort at the Lake of the Ozarks", t:"Lodging and Rentals in Lake Ozark, MO"},
+  {f:"alhonna-resort-marina-and-blue-cat-lounge-restaurant", n:"Alhonna Resort, Marina & Blue Cat Lounge Restaurant", t:"Marina and Boat Services in Lake Ozark, MO"},
+  {f:"lakehouse-landscapes", n:"LakeHouse Landscapes", t:"Lawn Care and Landscaping in Lake Ozark, MO"},
+  {f:"chances-r-restaurant-and-lounge", n:"Chances R Restaurant & Lounge", t:"Restaurant in Laurie, MO"},
+  {f:"lake-vibes", n:"Lake Vibes", t:"Retail Shop in Laurie, MO"},
+  {f:"kids-cove-bakery-and-cafe", n:"Kids Cove Bakery & Cafe", t:"Restaurant in Laurie, MO"},
+  {f:"the-branding-iron", n:"The Branding Iron", t:"Restaurant in Sunrise Beach, MO"},
+  {f:"westside-pub", n:"Westside Pub", t:"Restaurant in Sunrise Beach, MO"},
+  {f:"neverending-landscape-l-l-c", n:"Neverending Landscape, L.L.C.", t:"Lawn Care and Landscaping in Sunrise Beach, MO"},
+  {f:"waters-edge-motel", n:"Waters Edge Motel", t:"Lodging and Rentals in Gravois Mills, MO"},
+  {f:"cutters-hair-and-nails", n:"Cutter's Hair & Nails", t:"Barbershop in Eldon, MO"},
+  {f:"couture-catering-and-cafe", n:"Couture Catering and Cafe", t:"Restaurant in Eldon, MO"},
+  {f:"lake-pet-hospital", n:"Lake Pet Hospital", t:"Pet Grooming and Care in Eldon, MO"},
+  {f:"collared-companions", n:"Collared Companions", t:"Pet Grooming and Care in Eldon, MO"},
+  {f:"veracruz-mexican-restaurant", n:"Veracruz Mexican Restaurant", t:"Restaurant in Versailles, MO"},
+  {f:"hoovers-bobcat-service", n:"Hoover's Bobcat Service", t:"Contractor and Remodeling in Versailles, MO"},
+  {f:"a-k-small-engines", n:"A K Small Engines", t:"Lawn Care and Landscaping in Versailles, MO"},
+  {f:"all-in-one-home-and-condo-care", n:"All In One Home and Condo Care", t:"Contractor and Remodeling in Stover, MO"},
+  {f:"stover-general-store", n:"Stover General Store", t:"Retail Shop in Stover, MO"},
+  {f:"gardners-repair-service", n:"Gardner's Repair Service", t:"Auto Repair in Stover, MO"},
+  {f:"michoacan-automotive", n:"Michoacan Automotive", t:"Auto Repair in Sedalia, MO"},
+  {f:"dragonfly-mechanical", n:"Dragonfly Mechanical", t:"Plumbing in Sedalia, MO"},
+  {f:"ez-way-garage-doors-llc", n:"EZ Way Garage Doors LLC", t:"Contractor and Remodeling in Sedalia, MO"},
+  {f:"ross-roofing", n:"Ross Roofing", t:"Roofing in Sedalia, MO"},
+  {f:"mid-mo-auto-glass", n:"Mid-Mo Auto Glass", t:"Auto Repair in Sedalia, MO"},
+  {f:"diamond-b-mini-storage", n:"Diamond B Mini Storage", t:"Retail Shop in Sedalia, MO"},
+  {f:"jules-desserts", n:"Jules Desserts", t:"Restaurant in Sedalia, MO"},
+  {f:"studio-702", n:"Studio 702", t:"Photography in Sedalia, MO"},
+  {f:"encore-apparel-llc", n:"Encore Apparel LLC", t:"Retail Shop in Sedalia, MO"},
+  {f:"the-table", n:"The Table", t:"Restaurant in Springfield, MO"},
+  {f:"faylees-pawfect-dog-grooming", n:"Faylee's Pawfect Dog Grooming", t:"Pet Grooming and Care in Springfield, MO"},
+  {f:"rlb-electric", n:"RLB Electric", t:"Electrician in Springfield, MO"},
+  {f:"ets-lawn-care", n:"ET's Lawn Care", t:"Lawn Care and Landscaping in Springfield, MO"},
+  {f:"apex-cleaning-pros", n:"Apex Cleaning Pros", t:"Cleaning Service in Springfield, MO"},
+  {f:"xfit-personal-training", n:"XFit Personal Training", t:"Gym and Fitness in Springfield, MO"},
+  {f:"the-landing-bistro-and-lounge", n:"The Landing Bistro & Lounge", t:"Restaurant in Warsaw, MO"},
+  {f:"golden-valley-lawn-service-llc", n:"Golden Valley Lawn Service LLC", t:"Lawn Care and Landscaping in Clinton, MO"},
+  {f:"ben-franklin-bistro", n:"Ben Franklin Bistro", t:"Restaurant in Clinton, MO"},
+  {f:"ivey-roofing", n:"Ivey Roofing", t:"Roofing in Lebanon, MO"},
+  {f:"sho-me-dents", n:"Sho Me Dents", t:"Auto Repair in Lebanon, MO"},
+  {f:"alexs-pizza-palace", n:"Alex's Pizza Palace", t:"Restaurant in Rolla, MO"},
+  {f:"get-er-done-tree-service", n:"Get 'er Done Tree Service", t:"Lawn Care and Landscaping in Richland, MO"},
+  {f:"loving-paws-adoption-center", n:"Loving Paws Adoption Center", t:"Pet Grooming and Care in Crocker, MO"},
+  {f:"mold-hound-and-home", n:"Mold Hound & Home", t:"Local Services in Holts Summit (Jefferson City outskirts), MO"},
+{f:"tuckers-shuckers", n:"Tucker's Shuckers Oyster & Tap", t:"Restaurant in Lake Ozark, MO"},
+{f:"wobbly-boots-road-house", n:"Wobbly Boots Road House", t:"Restaurant in Osage Beach, MO"},
+{f:"shorty-pants-lounge", n:"Shorty Pants Lounge", t:"Restaurant in Osage Beach, MO"},
+{f:"dog-days-bar-and-grill", n:"Dog Days Bar & Grill", t:"Restaurant in Osage Beach, MO"},
+{f:"paradise-waterfront-restaurant", n:"Paradise Waterfront Restaurant & Bar", t:"Restaurant in Sunrise Beach, MO"},
+{f:"ozark-cookie-company", n:"Ozark Cookie Company", t:"Bakery in Camdenton, MO"},
+{f:"rock-harbor-resort", n:"Rock Harbor Resort", t:"Lodging and Rentals in Sunrise Beach, MO"},
+{f:"quails-nest-inn-and-suites", n:"Quail's Nest Inn & Suites", t:"Lodging and Rentals in Osage Beach, MO"},
+{f:"scuttlebutt-bar-and-grill", n:"Scuttlebutt Bar & Grill", t:"Restaurant in Camdenton, MO"},
+{f:"pebble-bay-club-grill", n:"Pebble Bay Club Grill", t:"Restaurant in Camdenton, MO"},
+{f:"premier-advantage-marine", n:"Premier Advantage Marine", t:"Marina and Boat Services in Sunrise Beach, MO"},
+{f:"wfo-watersports", n:"WFO Watersports", t:"Marina and Boat Services in Osage Beach, MO"},
+{f:"harris-home-interiors", n:"Harris Home Interiors", t:"Retail Shop in Camdenton, MO"},
+{f:"fireridge-farmstead", n:"Fireridge Farmstead", t:"Retail Shop in Camdenton, MO"},
+{f:"shear-edge", n:"Shear Edge", t:"Salon in Osage Beach, MO"},
+{f:"shanes-paintless-dent-removal", n:"Shane's Paintless Dent Removal", t:"Auto Repair in Osage Beach, MO"},
+{f:"road-runner-heating-and-cooling", n:"Road Runner Heating & Cooling", t:"Contractor and Remodeling in Camdenton, MO"},
+{f:"lake-ozarks-home-cleaning-services", n:"Lake Ozarks Home Cleaning Services", t:"Cleaning Service in Lake Ozark, MO"},
+{f:"lakeside-home-and-pet-co", n:"Lakeside Home & Pet Co.", t:"Pet Grooming and Care in Camdenton, MO"},
+{f:"jarmon-lawn-care", n:"Jarmon Lawn Care LLC", t:"Lawn Care and Landscaping in Barnett, MO"},
+{f:"coats-and-tails-grooming-and-boarding", n:"Coats & Tails Grooming and Boarding, LLC", t:"Pet Grooming and Care in California, MO"},
+{f:"mike-russell-automotive", n:"Mike Russell Automotive", t:"Auto Repair in Springfield, MO"},
+{f:"lavawash", n:"LavaWash", t:"Car Wash in Sedalia, MO"},
+{f:"independent-outdoor-specialties", n:"Independent Outdoor Specialties LLC", t:"Retail Shop in Clinton, MO"},
+{f:"claws-and-paws-animal-adoption-center", n:"Claws & Paws Animal Adoption Center", t:"Pet Grooming and Care in Lebanon, MO"},
+{f:"southern-sun-electric", n:"Southern Sun Electric Corp", t:"Electrician in Springfield, MO"},
+{f:"american-turf-sod-farms", n:"American Turf Sod Farms", t:"Lawn Care and Landscaping in Holts Summit, MO"},
+{f:"the-vox-box", n:"The Vox Box Ltd.", t:"Retail Shop in Marshall, MO"},
+{f:"mannon-metal-works", n:"Mannon Metal Works LLC", t:"Contractor and Remodeling in Lebanon, MO"},
+{f:"alvarado-pro-clean", n:"Alvarado Pro-Clean", t:"Cleaning Service in Rolla, MO"},
+{f:"hytech-auto-trim", n:"Hytech Auto Trim", t:"Detailing in Osage Beach, MO"},
+{f:"glascock-construction", n:"Glascock Construction", t:"Contractor and Remodeling in Osage Beach, MO"},
+{f:"marine-interiors-and-more", n:"Marine Interiors And More", t:"Marina and Boat Services in Sunrise Beach, MO"},
+{f:"kingz-auto-sales-llc", n:"Kingz Auto Sales LLC", t:"Auto Repair in Sedalia, MO"},
+{f:"west-50-self-storage", n:"West 50 Self Storage", t:"Retail Shop in Sedalia, MO"},
+{f:"sell-well-realty", n:"Sell Well Realty", t:"Local Services in Marshall, MO"},
+{f:"a-1-guarantee-roofing", n:"A-1 Guarantee Roofing", t:"Roofing in Springfield, MO"},
+{f:"mmk9", n:"MMK9", t:"Pet Grooming and Care in Springfield, MO"},
+{f:"christine-bonnivier-photography", n:"Christine Bonnivier Photography", t:"Photography in Springfield, MO"},
+{f:"rons-outdoor-maintenance", n:"Ron's Outdoor Maintenance", t:"Lawn Care and Landscaping in Springfield, MO"},
+];
+var BIZ_BY_FILE = {};
+BIZ.forEach(function(b){ BIZ_BY_FILE[b.f] = b; });
+
+/* alphabetical index with live name search */
+var fResults = document.getElementById("f-results");
+var fCount = document.getElementById("f-count");
+var fNone = document.getElementById("f-none");
+function renderFinder(q) {
+  q = (q || "").trim().toLowerCase();
+  var shown = BIZ.filter(function(b){ return !q || b.n.toLowerCase().indexOf(q) !== -1 || b.t.toLowerCase().indexOf(q) !== -1; });
+  var html = "", lastLetter = "";
+  shown.forEach(function(b) {
+    var letter = b.n.replace(/^[^A-Za-z]+/, "").charAt(0).toUpperCase() || "#";
+    if (letter !== lastLetter) {
+      if (lastLetter) html += "</ul>";
+      html += '<div class="f-letter">' + letter + '</div><ul class="f-list">';
+      lastLetter = letter;
+    }
+    html += '<li><a class="f-item" href="#/biz/' + b.f + '"><span><span class="f-name">' + b.n + '</span>' +
+      (b.t ? '<span class="f-tag">' + b.t + '</span>' : '') +
+      '</span><span class="f-go">View demo ' + ic(P.arrow, 15) + '</span></a></li>';
+  });
+  if (lastLetter) html += "</ul>";
+  fResults.innerHTML = html;
+  fCount.textContent = shown.length + " of " + BIZ.length + " business demos";
+  fNone.classList.toggle("show", shown.length === 0);
+}
+renderFinder("");
+document.getElementById("f-search").addEventListener("input", function(e){ renderFinder(e.target.value); });
+document.getElementById("biz-back").innerHTML = ic(P.back, 15) + " All demos";
+
+/* ---------- router ---------- */
+function route() {
+  var h = location.hash.replace(/^#\/?/, "");
+  var frame = document.getElementById("biz-frame");
+  document.querySelectorAll(".view").forEach(function(v){ v.classList.remove("active"); });
+  if (h.indexOf("biz/") === 0) {
+    var biz = BIZ_BY_FILE[h.slice(4)];
+    if (biz) {
+      var src = "assets/demos/" + biz.f + ".html";
+      document.getElementById("view-biz").classList.add("active");
+      document.getElementById("biz-bar-name").textContent = biz.n;
+      document.getElementById("biz-open").setAttribute("href", src);
+      frame.setAttribute("title", biz.n + " — personalized demo by Lake Sites");
+      if (frame.getAttribute("src") !== src) frame.setAttribute("src", src);
+      document.title = biz.n + " — Free Demo by Lake Sites, Rachel Donovan";
+      window.scrollTo(0, 0);
+      return;
+    }
+  }
+  if (frame.getAttribute("src") !== "about:blank") frame.setAttribute("src", "about:blank");
+  var found = ALL_SITES.filter(function(t){ return t.slug === h; })[0];
+  var valid = !!found;
+  var isDemo = DEMOS.some(function(t){ return t.slug === h; });
+  var el = document.getElementById(valid ? "view-" + h : "view-home");
+  el.classList.add("active");
+  document.title = valid
+    ? found.biz + (isDemo ? " — Free Demo by Lake Sites, Rachel Donovan" : " — Sample Template by Lake Sites")
+    : "Lake Sites — Template & Personalized Demo Sites by Rachel Donovan";
+  window.scrollTo(0, 0);
+}
+window.addEventListener("hashchange", route);
+route();
+</script>
+</body>
+</html>
